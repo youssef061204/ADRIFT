@@ -1,0 +1,117 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.15",
+  "logical_cpu_count": 28,
+  "case_source": "validation 2023; first 16 selected windows",
+  "cloud_source": "baseline recent velocity plus seeded persistent velocity and hourly noise, no learned model",
+  "search": {
+    "512": {
+      "propose": {
+        "n": 96,
+        "median_ms": 3.893400000379188,
+        "p95_ms": 5.885399998078356,
+        "max_ms": 6.710399997245986
+      },
+      "advance": {
+        "n": 96,
+        "median_ms": 0.22389999867300503,
+        "p95_ms": 0.42202500117127784,
+        "max_ms": 0.8756000024732202
+      },
+      "complete_mission": {
+        "n": 8,
+        "median_ms": 46.6213500003505,
+        "p95_ms": 53.25013499968918,
+        "max_ms": 53.70859999675304
+      },
+      "memory": {
+        "rss_mib": 110.97265625,
+        "peak_rss_mib": 117.5234375
+      }
+    },
+    "4096": {
+      "propose": {
+        "n": 96,
+        "median_ms": 60.036850001779385,
+        "p95_ms": 83.31765000002633,
+        "max_ms": 136.30150000244612
+      },
+      "advance": {
+        "n": 96,
+        "median_ms": 0.49204999959329143,
+        "p95_ms": 0.6846249980299035,
+        "max_ms": 1.291799999307841
+      },
+      "complete_mission": {
+        "n": 8,
+        "median_ms": 658.6086499992234,
+        "p95_ms": 815.2929299980315,
+        "max_ms": 822.9817999963416
+      },
+      "memory": {
+        "rss_mib": 111.83984375,
+        "peak_rss_mib": 121.60546875
+      }
+    }
+  },
+  "duckdb": {
+    "rows": 7752958,
+    "distinct_ids": 1568,
+    "mean_abs_lat": 31.258637635166977,
+    "mean_abs_lon": 93.97916370832719,
+    "elapsed": {
+      "n": 4,
+      "median_ms": 100.13365000122576,
+      "p95_ms": 159.23273499902277,
+      "max_ms": 169.135299998743
+    },
+    "median_rows_per_second": 77426100.01637906,
+    "query": "SELECT count(*), count(DISTINCT id), avg(abs(lat)), avg(abs(lon)) FROM read_parquet(?)",
+    "memory": {
+      "rss_mib": 133.18359375,
+      "peak_rss_mib": 374.9921875
+    }
+  },
+  "api": {
+    "512": {
+      "create_ms": 19.205299999157432,
+      "action": {
+        "n": 4,
+        "median_ms": 11.345649996655993,
+        "p95_ms": 11.898635004035896,
+        "max_ms": 11.899100005393848
+      },
+      "particles_ms": 4.26300000253832,
+      "particle_bytes": 147456,
+      "reconnect_state_ms": 6.226999998034444,
+      "replay_three_events_ms": 5.235299999185372,
+      "stale_and_invalid_action_rejected": true,
+      "persisted_state_equal": true
+    },
+    "4096": {
+      "create_ms": 57.04590000095777,
+      "action": {
+        "n": 4,
+        "median_ms": 48.10739999811631,
+        "p95_ms": 51.34882499878585,
+        "max_ms": 51.821699998981785
+      },
+      "particles_ms": 5.607500002952293,
+      "particle_bytes": 1179648,
+      "reconnect_state_ms": 9.95350000448525,
+      "replay_three_events_ms": 2.7236000023549423,
+      "stale_and_invalid_action_rejected": true,
+      "persisted_state_equal": true
+    },
+    "sqlite_bytes": 2744320
+  },
+  "recovery": {
+    "checksum_mismatch_rejected": true,
+    "failed_download_not_promoted": true,
+    "retry_completed_atomically": true
+  },
+  "memory": {
+    "rss_mib": 147.625,
+    "peak_rss_mib": 374.9921875
+  }
+}

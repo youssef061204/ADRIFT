@@ -1,0 +1,15 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "method": "requestAnimationFrame intervals while scripted orbit begins",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "frames": 59,
+  "medianMs": 66.60000000000036,
+  "p95Ms": 100,
+  "meanMs": 58.75423728813559,
+  "errors": [],
+  "medianFps": 15.015015015014933,
+  "note": "Software renderer under headless Chromium; actual hardware performance was not measured."
+}

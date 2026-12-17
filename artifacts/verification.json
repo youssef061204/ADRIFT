@@ -1,0 +1,42 @@
+{
+  "backend": {
+    "command": ".venv/Scripts/python.exe -m pytest -q",
+    "passed": 29,
+    "failed": 0,
+    "elapsed_seconds": 51.95,
+    "warning": "Starlette TestClient httpx deprecation warning",
+    "final_targeted_recheck": {"passed": 4, "failed": 0}
+  },
+  "frontend": {
+    "command": "pnpm --dir web test",
+    "passed": 2,
+    "failed": 0,
+    "viewports": [[390, 900], [1440, 900]],
+    "production_build": "passed",
+    "coverage": [
+      "actual archived scenario selection",
+      "forecast inference and binary particle retrieval",
+      "mission advance, rewind and fork",
+      "parallel search through all 12 scans",
+      "automatic historical truth reveal",
+      "research laboratory",
+      "responsive layout"
+    ]
+  },
+  "demo": {
+    "path": "web/demo/adrift-demo.mp4",
+    "duration_seconds": 30.0,
+    "dimensions": [1440, 900],
+    "codec": "H.264",
+    "note": "Video captures the initial primary report; final Lab screenshots include the subsequent exploratory equal-distance experiment."
+  },
+  "registered_run": "0707cd40184cce8c",
+  "frozen_source_hashes_verified": true,
+  "compose_config_valid": true,
+  "container": {
+    "build": "passed",
+    "image": "adrift-lab:latest",
+    "smoke": "passed",
+    "verified": ["frontend HTTP 200", "500 actual scenarios", "CPU model inference", "binary trajectory payload", "512-case primary and exploratory reports"]
+  }
+}

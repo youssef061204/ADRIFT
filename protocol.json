@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "splits": {"train":[2017,2022],"validation":[2023],"calibration":[2024],"test":[2025]},
+  "sample": "Sort eligible test rows by SHA256 of wmo:unix, retain the first per WMO up to 512. Use the first 128 for sensitivity runs.",
+  "seed": 7291,
+  "particles": 512,
+  "speed": 8,
+  "radius": 2,
+  "peak": 0.85,
+  "horizon": 3,
+  "width": 6,
+  "scans": [25,36],
+  "primary": "Mean paired difference in conditional-independent detection probability on archived fixes, physics coherent minus physics shuffled, equal budgets.",
+  "bootstrap": 2000,
+  "secondary": "Analytic independent, greedy, pursuit, square, sweep, damped forecast x coherent and shuffled. Sensitivity to speed, radius, particle count, horizon and calibration. ADE, FDE, time-averaged energy score, 90% ellipse coverage. Describe errors for unseen identifiers, latitude and fast drifters.",
+  "selection": "Fixed physics forecaster for primary, no test selection. All sites and all outcomes retained."
+}

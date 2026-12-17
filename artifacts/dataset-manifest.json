@@ -1,0 +1,1229 @@
+{
+  "version": 1,
+  "source": "https://erddap.ldl.ucsd.edu/erddap/files/GDP_DMP_Position/",
+  "land_source": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip",
+  "splits": {
+    "train": {
+      "years": [
+        2017,
+        2022
+      ],
+      "cap": 60000,
+      "n": 60000,
+      "available_windows": 175584,
+      "sha256": "cb6d5bdb409306279ac8508af2dfce22b0b20a0ce20ee0533442ec276151c991",
+      "months": {
+        "sensors-Dn_201701.nc": {
+          "sha256": "3c54e6f1ba67d3e1dc0eec314d78cb57da8b45cf843dd5d201952ad76323fab7",
+          "parquet_sha256": "7d34d799afacdfc7bf4e2da0d94f34ceb401906a2994eda4fa10f7c9533f714a",
+          "parquet": "validated-v1\\sensors-Dn_201701.parquet",
+          "raw": 10504,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 10504
+        },
+        "sensors-Dn_201702.nc": {
+          "sha256": "50558fd35e0cdd84a2447fb16f472f70f27ed14454ef1c646e642fefcc5cd9cf",
+          "parquet_sha256": "1cd0f6813f8035d0ca6e057753b7984e532b7098a1472da2c322a4f7fb0ac9a4",
+          "parquet": "validated-v1\\sensors-Dn_201702.parquet",
+          "raw": 12749,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 12749
+        },
+        "sensors-Dn_201703.nc": {
+          "sha256": "4e35acd2fcdb9fc3a0095c71b6af895ea401a510a4102281dd5fc3ab0742543a",
+          "parquet_sha256": "9d5cc40402037dab6e814f1a6c1f9b4eef989e5b8e32f201bd1a275c87f0e3de",
+          "parquet": "validated-v1\\sensors-Dn_201703.parquet",
+          "raw": 19284,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 19284
+        },
+        "sensors-Dn_201704.nc": {
+          "sha256": "953f2bfee51493219eaf92e31e2062ff899b9e67e434330fe6e1534bc76552b2",
+          "parquet_sha256": "e98a653026d25676da5ae19ced86ab2f1f99b616ac693e945651182f67953293",
+          "parquet": "validated-v1\\sensors-Dn_201704.parquet",
+          "raw": 21057,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 21057
+        },
+        "sensors-Dn_201705.nc": {
+          "sha256": "2db8f9e34409f0d86a937b818972c356ad299281367480ca30d16e08d6cf9267",
+          "parquet_sha256": "a12fa312a1ea9027f81d48ff5e191ef7a7183b21c2fd24f2cec75c623cf510b0",
+          "parquet": "validated-v1\\sensors-Dn_201705.parquet",
+          "raw": 23697,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 23697
+        },
+        "sensors-Dn_201706.nc": {
+          "sha256": "b5ed856eef363e1d1c0890ec84b95f177ebb6eee74e30bb9d9ca436326b883a4",
+          "parquet_sha256": "9da54ce0550419d8fe9e0e58ed515e5aa1b909e355027b328bc34d5bbe0d05a8",
+          "parquet": "validated-v1\\sensors-Dn_201706.parquet",
+          "raw": 23737,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 23737
+        },
+        "sensors-Dn_201707.nc": {
+          "sha256": "090668d0efbc9e0fb7d52b7cd404fa308d37384896eccbc5833267b90b840448",
+          "parquet_sha256": "e698faa6292671248cc9e70f48371194930bb361d46ce4b432e4528e1b0721c7",
+          "parquet": "validated-v1\\sensors-Dn_201707.parquet",
+          "raw": 27997,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 27997
+        },
+        "sensors-Dn_201708.nc": {
+          "sha256": "4d37680a44b6b45b57432b861a937190e8bc5ac7ee9a1e03520776872d68cb52",
+          "parquet_sha256": "9812890fa67c054a9ede021d755a63d1fba9997e8986862d3bbf2878dba4e54f",
+          "parquet": "validated-v1\\sensors-Dn_201708.parquet",
+          "raw": 30803,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 30803
+        },
+        "sensors-Dn_201709.nc": {
+          "sha256": "5c13763137d829e9a6a6516eff28e33ea79ee6779b9e668b1f6695cb1866b029",
+          "parquet_sha256": "75166ea07ced06725e789a01dd2f94bd5b629fb62f88d9d41917d5790b18ad80",
+          "parquet": "validated-v1\\sensors-Dn_201709.parquet",
+          "raw": 40200,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 40200
+        },
+        "sensors-Dn_201710.nc": {
+          "sha256": "d8048733a1a51c55864dc5804f1fa2a2696b0892394478d408ae841111350a80",
+          "parquet_sha256": "ccd99e362bca604f585bcd9e36fb1b8c1b76d4b57bf9e471f51f45586de9d041",
+          "parquet": "validated-v1\\sensors-Dn_201710.parquet",
+          "raw": 45872,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 45872
+        },
+        "sensors-Dn_201711.nc": {
+          "sha256": "4356909253e258c4705c2aaaafd8141c97bc62aaacd3993278f58fa0a226418a",
+          "parquet_sha256": "597031199ce6313f0e14abcd983584cc9964dc9156bebc59ca40fee1a88f42a7",
+          "parquet": "validated-v1\\sensors-Dn_201711.parquet",
+          "raw": 48904,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 48904
+        },
+        "sensors-Dn_201712.nc": {
+          "sha256": "0b8fa1fbbf034238cdb58d5b13047e3dd35a5c98ed6a862911004dbb722d7f36",
+          "parquet_sha256": "4a134941acb3b5e0cd7b77100a09382052bcc31ed6e1b40f42e2c5e375114393",
+          "parquet": "validated-v1\\sensors-Dn_201712.parquet",
+          "raw": 51938,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 51938
+        },
+        "sensors-Dn_201801.nc": {
+          "sha256": "a290ffe866c4b814844a2466e8de4b20692de98badef618665e7d50594ac9e89",
+          "parquet_sha256": "bd54ff5421ca5e21c33ecb739785c64ee3c27fc322e00188fb245cb778be3939",
+          "parquet": "validated-v1\\sensors-Dn_201801.parquet",
+          "raw": 55001,
+          "invalid": 0,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 55001
+        },
+        "sensors-Dn_201802.nc": {
+          "sha256": "0dd7e0f141099ea9aebcb1096feb75bc2ef369b186c2622de387a67321cdfacc",
+          "parquet_sha256": "e6da003f50448b2874680c5ca430cd851385e034f2ecca849ae155a2359a873f",
+          "parquet": "validated-v1\\sensors-Dn_201802.parquet",
+          "raw": 56937,
+          "invalid": 11,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 56926
+        },
+        "sensors-Dn_201803.nc": {
+          "sha256": "2407a169ef8b6c4f0ea2ad83b843639da55ffbfc43bfdfe33fbaa27c50b89367",
+          "parquet_sha256": "a20e8fcb2f79074e5fa861cc549cf524660780275a1ab3656f2b6571fc4c71eb",
+          "parquet": "validated-v1\\sensors-Dn_201803.parquet",
+          "raw": 65747,
+          "invalid": 21,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 65726
+        },
+        "sensors-Dn_201804.nc": {
+          "sha256": "15b3049dbb2ca877371631995ed55c58aff734a73e8cc92e8ebd233ff5f2b6b9",
+          "parquet_sha256": "b8aaf51f8af4f66fed2abaa6a14d43c6b788942cd9bd5b7267d0696c4d154473",
+          "parquet": "validated-v1\\sensors-Dn_201804.parquet",
+          "raw": 75507,
+          "invalid": 25,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 75482
+        },
+        "sensors-Dn_201805.nc": {
+          "sha256": "01d5a3011a23171f9ed5cf088f1852d06c6e658001b67817ba3b95dadcba8bae",
+          "parquet_sha256": "8dc231bea4bdab4be7565f7834323d01db4cd73c67798ebbf1e8dc77418af389",
+          "parquet": "validated-v1\\sensors-Dn_201805.parquet",
+          "raw": 96544,
+          "invalid": 23,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 96521
+        },
+        "sensors-Dn_201806.nc": {
+          "sha256": "9dfe2f4a5d45f92abf53bb952fcf9d2bf7cbfdeb62322f0e14a0d3133a72fae8",
+          "parquet_sha256": "e410e5dd22756291bf279bd0b2bd64406db8f26cce376b8d5ac39c90a9893f83",
+          "parquet": "validated-v1\\sensors-Dn_201806.parquet",
+          "raw": 112621,
+          "invalid": 20,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 112601
+        },
+        "sensors-Dn_201807.nc": {
+          "sha256": "a2732468fe6799c9d381e85b8a5fd44b353e69ca7bbc5a1c13ca9a6d46b896a1",
+          "parquet_sha256": "79f21e75ef827ebcd3b255c26affed36fabb1bd7f2afb61efc88fbf88aff014d",
+          "parquet": "validated-v1\\sensors-Dn_201807.parquet",
+          "raw": 122846,
+          "invalid": 19,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 122827
+        },
+        "sensors-Dn_201808.nc": {
+          "sha256": "5794aa44fc2dd385d9d29c1b410ecc190f0b784c7dc9047e3a74dd391ac25e45",
+          "parquet_sha256": "99ac5af43d9eeb744d16eade0e6a05668563493ddd3b725d4a40c3c58f4d63da",
+          "parquet": "validated-v1\\sensors-Dn_201808.parquet",
+          "raw": 146585,
+          "invalid": 28,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 146557
+        },
+        "sensors-Dn_201809.nc": {
+          "sha256": "e8636da927a63fe9efad380fc2a32aa975faad7bdf065d32bf185d2c1f0eb5a3",
+          "parquet_sha256": "af4b5d047b78bdc97ff070da65d4e33b527582887cd24b0f52d70db10afc7316",
+          "parquet": "validated-v1\\sensors-Dn_201809.parquet",
+          "raw": 161580,
+          "invalid": 38,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 161542
+        },
+        "sensors-Dn_201810.nc": {
+          "sha256": "6e73f9a2d2b3442c9d720b3dc82619d3647d23fe8cd45ccbe417bd0ce59a5b49",
+          "parquet_sha256": "15c2d35cc93e938f18881d8b70ac2600c93f97cab71811b4742623d39aa4484d",
+          "parquet": "validated-v1\\sensors-Dn_201810.parquet",
+          "raw": 196453,
+          "invalid": 79,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 196374
+        },
+        "sensors-Dn_201811.nc": {
+          "sha256": "4d7f506663c998f081f051ee983d960f5b39447556fcc50afd4000a7a8686ba5",
+          "parquet_sha256": "ac0183fd0106e9e942850d84e3dfb39d1f8be37c7c1957b759bba2e25834ece3",
+          "parquet": "validated-v1\\sensors-Dn_201811.parquet",
+          "raw": 202263,
+          "invalid": 62,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 202201
+        },
+        "sensors-Dn_201812.nc": {
+          "sha256": "717501ce6d98a116a1779b40bce6f8bfcda586625001599b1c06576ad702ee00",
+          "parquet_sha256": "2b029789536a7fdae8490602845ce91adf654336a7b63bc4a7ee51b4ad17d84e",
+          "parquet": "validated-v1\\sensors-Dn_201812.parquet",
+          "raw": 217132,
+          "invalid": 64,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 217068
+        },
+        "sensors-Dn_201901.nc": {
+          "sha256": "825e5cc50b29944b1fd752b8c3a874306e2f5173704df8e519f8159500d6dea7",
+          "parquet_sha256": "da7e3004880b33d02ae615ba1cc36bc48a14a06b7855d4e8aed7ef58db3eacd3",
+          "parquet": "validated-v1\\sensors-Dn_201901.parquet",
+          "raw": 238918,
+          "invalid": 62,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 238856
+        },
+        "sensors-Dn_201902.nc": {
+          "sha256": "4be95691744b3741348016f6cb96e695c317bb9a4b955ea7b1b4e0be714a0a4a",
+          "parquet_sha256": "9cee2bc9598e8a081f162cb06d4533a6470779cb00e574bbeb2d1776976d2093",
+          "parquet": "validated-v1\\sensors-Dn_201902.parquet",
+          "raw": 231456,
+          "invalid": 52,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 231404
+        },
+        "sensors-Dn_201903.nc": {
+          "sha256": "7f4119fd8f305725bd64931ff849db675c1e80368368584ed4b09ac5adafd594",
+          "parquet_sha256": "6168a312e98ee4f0a6d9ec776a6b7c5aebc349768d28e5de70076ecbebe4b112",
+          "parquet": "validated-v1\\sensors-Dn_201903.parquet",
+          "raw": 287235,
+          "invalid": 82,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 287153
+        },
+        "sensors-Dn_201904.nc": {
+          "sha256": "3d06bfd3b3c965231d92f7265dd9b0b5630909de536988e21b0c97e0784dcbbe",
+          "parquet_sha256": "822a235686d2fa6a352d2e6b6259a0e7923fcbf79b5b7a986cd36cd4e3d1cad4",
+          "parquet": "validated-v1\\sensors-Dn_201904.parquet",
+          "raw": 300974,
+          "invalid": 112,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 300862
+        },
+        "sensors-Dn_201905.nc": {
+          "sha256": "07812315223241043024026a9e327c30476d0834d33ec1db3be91bbdf73f198c",
+          "parquet_sha256": "0fabb927436ca4a2fb3edeece59159f20380442ece363094268056ff58e7ace5",
+          "parquet": "validated-v1\\sensors-Dn_201905.parquet",
+          "raw": 335318,
+          "invalid": 78,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 335240
+        },
+        "sensors-Dn_201906.nc": {
+          "sha256": "dbc6c740e41c2d1e809d915a6adf5f6d7f4a2d6ae620ad9664d840556fd0be84",
+          "parquet_sha256": "0a86ecea435bda343dcf6a49b77e7eb7cb3b1bef5f3d8e5e46a14a7e9d7484df",
+          "parquet": "validated-v1\\sensors-Dn_201906.parquet",
+          "raw": 394687,
+          "invalid": 102,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 394585
+        },
+        "sensors-Dn_201907.nc": {
+          "sha256": "fcf0ad4075fc2a733c4347c5b6558f6e2892be551fda27c152992a9bf73d423d",
+          "parquet_sha256": "8c76585029eb5d6881dd65873477247fbc2af6905339561d79706679ce7d21df",
+          "parquet": "validated-v1\\sensors-Dn_201907.parquet",
+          "raw": 458118,
+          "invalid": 66,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 458052
+        },
+        "sensors-Dn_201908.nc": {
+          "sha256": "36872cadca5b1434632b05da1bdb0bbd9065be3efa1162da7ac7bc50e702e662",
+          "parquet_sha256": "64b60668ba0e8e789503d3a060bdb6e956c188982ee0ba1e18901f1a951197f2",
+          "parquet": "validated-v1\\sensors-Dn_201908.parquet",
+          "raw": 465165,
+          "invalid": 46,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 465119
+        },
+        "sensors-Dn_201909.nc": {
+          "sha256": "b15f4555681788c21377f51d0733c64d0633c7f74ce81c06fc3cd1893292fe0d",
+          "parquet_sha256": "3ec1bfc37e629a9ecfa3f430f29a296e874d5a1514f7819882ca283b498e4bd6",
+          "parquet": "validated-v1\\sensors-Dn_201909.parquet",
+          "raw": 449793,
+          "invalid": 2,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 449791
+        },
+        "sensors-Dn_201910.nc": {
+          "sha256": "cb00be8e472a3a541919aee27e85faaf8abd1f41eab9f89afe326df48f5802d7",
+          "parquet_sha256": "5b04dd82e44d4ef450c84c3abe73dff42278be30c75997931a043768383ef389",
+          "parquet": "validated-v1\\sensors-Dn_201910.parquet",
+          "raw": 498943,
+          "invalid": 27,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 498916
+        },
+        "sensors-Dn_201911.nc": {
+          "sha256": "c3f7d9d695000a06999c951716c743b7869b156a21878ab56c106fbad867f59a",
+          "parquet_sha256": "c3ee32907a632deeabb973b7cb2ba56f5d3dd9f81b41696fa9a6a8580e6473dd",
+          "parquet": "validated-v1\\sensors-Dn_201911.parquet",
+          "raw": 514494,
+          "invalid": 811,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 513683
+        },
+        "sensors-Dn_201912.nc": {
+          "sha256": "653716e3fda2a37f429581767bb6e068738d182c876cffda8de0eb781325e091",
+          "parquet_sha256": "edb6f1a49ddca0b97bc73e9f9adfd27e2886e3fee77e7e92c43f3ae52182765b",
+          "parquet": "validated-v1\\sensors-Dn_201912.parquet",
+          "raw": 562332,
+          "invalid": 821,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 561511
+        },
+        "sensors-Dn_202001.nc": {
+          "sha256": "d763bd1b73f75ead1bd7e0419b86ede2d60b3f6dfecf1e0cf51e6f69d4155988",
+          "parquet_sha256": "98e567c200e00bd45ee528a23b2c36d50a6cae2d4d91888484621990883580f5",
+          "parquet": "validated-v1\\sensors-Dn_202001.parquet",
+          "raw": 572122,
+          "invalid": 799,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 571323
+        },
+        "sensors-Dn_202002.nc": {
+          "sha256": "7a15067254f354370cfb44c185aa1eb89715f2bec752f391201b592c3e67670a",
+          "parquet_sha256": "f745070ef43be4280ce6af14a60ec1ef54ab093a4e2c7c829c90fe83d39f6c83",
+          "parquet": "validated-v1\\sensors-Dn_202002.parquet",
+          "raw": 542956,
+          "invalid": 332,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 542624
+        },
+        "sensors-Dn_202003.nc": {
+          "sha256": "2e887fdb3128dd5aabe40df24794a6869ba551792208587ac71b6ece5b3ab632",
+          "parquet_sha256": "6a8a8768df0f1a3c7b5702b66e40575af701d31e4a773f141afc9429d10797ba",
+          "parquet": "validated-v1\\sensors-Dn_202003.parquet",
+          "raw": 631095,
+          "invalid": 48,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 631047
+        },
+        "sensors-Dn_202004.nc": {
+          "sha256": "19fb3dda16d2c617aa486137e2a3f92b83840ec01d428a5bfc06083377aeff15",
+          "parquet_sha256": "cefd07448c2b6b4debd96723f5f7cb6a157d87bb6f73d52c87a5369c84c710c1",
+          "parquet": "validated-v1\\sensors-Dn_202004.parquet",
+          "raw": 642318,
+          "invalid": 67,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 642251
+        },
+        "sensors-Dn_202005.nc": {
+          "sha256": "6b6ca33981c3ff4018ac55de03044c4b0bf579078739fa5daea05a19e9f675e3",
+          "parquet_sha256": "11857cf8dc82508883b621170ee80f9cd4f6027eab52f15039908d9bb38761ab",
+          "parquet": "validated-v1\\sensors-Dn_202005.parquet",
+          "raw": 654122,
+          "invalid": 466,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 653656
+        },
+        "sensors-Dn_202006.nc": {
+          "sha256": "56c5ee6eb03d1a7bd86deee9d205f008f0579eb1138dc62c6c1fc60141408f45",
+          "parquet_sha256": "a743ce24d08bd61eb9c4a62e3fea1b07242b656ada7c4a377e7a0eac926964a7",
+          "parquet": "validated-v1\\sensors-Dn_202006.parquet",
+          "raw": 619806,
+          "invalid": 507,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 619299
+        },
+        "sensors-Dn_202007.nc": {
+          "sha256": "4cc57ff898e89a44b5240046b8d7d1094cd83733ee470df70a44296f43f040a4",
+          "parquet_sha256": "baa73064a62f8a1f9b4569307f34b9ee165392539921c7df999932a2c9534928",
+          "parquet": "validated-v1\\sensors-Dn_202007.parquet",
+          "raw": 645463,
+          "invalid": 1439,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 644024
+        },
+        "sensors-Dn_202008.nc": {
+          "sha256": "0a7176cb12d17ba42fc404e2b93cace9c12349cf3423f864eb5e1bb8b33c2aac",
+          "parquet_sha256": "9830ff8436ccaf440364c9952c8b3d5a72f225d0b30ccd51d31f262e6c3c9683",
+          "parquet": "validated-v1\\sensors-Dn_202008.parquet",
+          "raw": 696857,
+          "invalid": 2207,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 694650
+        },
+        "sensors-Dn_202009.nc": {
+          "sha256": "0b10f6ccf459c6f3305202ad05991dde034614afb80097eef72797389a4e3dbb",
+          "parquet_sha256": "e99b1a5c5c37f4fd605742dc3b92974725c090e3ce2710863c1eeb7157841d56",
+          "parquet": "validated-v1\\sensors-Dn_202009.parquet",
+          "raw": 714994,
+          "invalid": 2723,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 712271
+        },
+        "sensors-Dn_202010.nc": {
+          "sha256": "9189cdcfb03292292a0346e6440b98b48c576642d41138d2f9a6e5b69434863e",
+          "parquet_sha256": "8d823e0c94ff476d50223ce96b1e620992aac7f2521eef61e43dff1715aa5e9d",
+          "parquet": "validated-v1\\sensors-Dn_202010.parquet",
+          "raw": 730650,
+          "invalid": 3238,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 727412
+        },
+        "sensors-Dn_202011.nc": {
+          "sha256": "f7e7f5b8b7fc6750ebec7b6a02651ec1790cc70de10a69266623c424a5e0f299",
+          "parquet_sha256": "2789eccc557fa216f9bd6a338b666f89131a70fd1a2a430f66dfe2317489b182",
+          "parquet": "validated-v1\\sensors-Dn_202011.parquet",
+          "raw": 711022,
+          "invalid": 3113,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 707909
+        },
+        "sensors-Dn_202012.nc": {
+          "sha256": "9d3935e00b27d2965a7cf4a1d1009030443ec2a33ed3020acb6570574316862e",
+          "parquet_sha256": "15536f424c658b4d79eb86b80eb79bdc6fd55d3fa5dc978325406d9f06030668",
+          "parquet": "validated-v1\\sensors-Dn_202012.parquet",
+          "raw": 738662,
+          "invalid": 4064,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 734598
+        },
+        "sensors-Dn_202101.nc": {
+          "sha256": "d48a635b04d5458ef6564656793c752bfd89e022018d5d3516349dd43fd84275",
+          "parquet_sha256": "bc511cf4b9ded506d95ee7724478bcfc3071f44e1666c84604d83d863624d78b",
+          "parquet": "validated-v1\\sensors-Dn_202101.parquet",
+          "raw": 729369,
+          "invalid": 5225,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 724144
+        },
+        "sensors-Dn_202102.nc": {
+          "sha256": "987da75c684bc01fce760db2c4ba973cdcd07b3bf6e5489621f3a50ae6ecaec8",
+          "parquet_sha256": "e3286382dae9e6105bba6c0583a7bfc6bc6b2b536ef94f312ad93afb809c95d2",
+          "parquet": "validated-v1\\sensors-Dn_202102.parquet",
+          "raw": 643188,
+          "invalid": 4024,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 639164
+        },
+        "sensors-Dn_202103.nc": {
+          "sha256": "3452c2f887d53927c66d0cf9034c7aec2fe860e0646a600ddb0096ec43b46811",
+          "parquet_sha256": "3449d9ebef8d3db90b9a435d449b7f70250a2fc471595b2c3578abb974c30f97",
+          "parquet": "validated-v1\\sensors-Dn_202103.parquet",
+          "raw": 704739,
+          "invalid": 3984,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 700755
+        },
+        "sensors-Dn_202104.nc": {
+          "sha256": "8cfa29bd296314930494694af381d86c05652c4e8fc4472501de5ec75d2d9cba",
+          "parquet_sha256": "b4a499aad13f06e511fa7187f4f7d0e86e2b842408f7168680d6f065b4937ccb",
+          "parquet": "validated-v1\\sensors-Dn_202104.parquet",
+          "raw": 671467,
+          "invalid": 4219,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 667248
+        },
+        "sensors-Dn_202105.nc": {
+          "sha256": "537c94a5c6904d53df3782a062aa08b29b3cd38353fdf4369778061cda909478",
+          "parquet_sha256": "7c6a7f4c469e5e9fbe9cce4cd95428bb1a844448fb033ff0c6d7dcc4baf71df8",
+          "parquet": "validated-v1\\sensors-Dn_202105.parquet",
+          "raw": 684612,
+          "invalid": 4737,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 679875
+        },
+        "sensors-Dn_202106.nc": {
+          "sha256": "8a9e311b878a03b9261c22b621fd84898c35c6f612e89472e4ded8405ae09e38",
+          "parquet_sha256": "bee4b59613246c0f80b305785b260d9a820d835da8a790cffd049581724d6a4d",
+          "parquet": "validated-v1\\sensors-Dn_202106.parquet",
+          "raw": 659972,
+          "invalid": 4951,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 655021
+        },
+        "sensors-Dn_202107.nc": {
+          "sha256": "64c79ca7b93535083c06c7d6912d63f424507ed4872b6a9f392711aeba03975f",
+          "parquet_sha256": "ed66c8ef91d97d8c37d2706a1d77bbcd5da18032fdbdb52f3001cf24a32cae1d",
+          "parquet": "validated-v1\\sensors-Dn_202107.parquet",
+          "raw": 664095,
+          "invalid": 2633,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 661462
+        },
+        "sensors-Dn_202108.nc": {
+          "sha256": "4bf064755819e970b009149a255f33c7979618d75dc9dfb1b7aa573d07f060f2",
+          "parquet_sha256": "58f8147e3f3566d3430138e97ed2d0a75c78b53855a0764607c520c365d4b98c",
+          "parquet": "validated-v1\\sensors-Dn_202108.parquet",
+          "raw": 655315,
+          "invalid": 517,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 654798
+        },
+        "sensors-Dn_202109.nc": {
+          "sha256": "31b74ee99f0aea146942cd3515bce697f6ce08959f85f11d9e5236d083a5f5a1",
+          "parquet_sha256": "1d8f15354926d259bf15aae00f7a3104b3b8feedf6f50390140f2cf1bdfa7f0c",
+          "parquet": "validated-v1\\sensors-Dn_202109.parquet",
+          "raw": 665706,
+          "invalid": 559,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 665147
+        },
+        "sensors-Dn_202110.nc": {
+          "sha256": "b4418eb3545a8d61e214fe2fb3ce01c0b9cff97f65d9eb256b980789c5fe4990",
+          "parquet_sha256": "b6767ec72e45cab901aeecfbeee3f7d71b66a7ed874adb79295ec55fb6916350",
+          "parquet": "validated-v1\\sensors-Dn_202110.parquet",
+          "raw": 695625,
+          "invalid": 581,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 695044
+        },
+        "sensors-Dn_202111.nc": {
+          "sha256": "51d89dbf798ae4762858652018baa1a0c09e2d575cef2a30ca8937c8fb23a3ef",
+          "parquet_sha256": "54ca3b6e116c86f450a63c8a29843aabc10fcf016f6fb0c01d80838f6550a9ca",
+          "parquet": "validated-v1\\sensors-Dn_202111.parquet",
+          "raw": 667527,
+          "invalid": 978,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 666549
+        },
+        "sensors-Dn_202112.nc": {
+          "sha256": "847fb2e5b4d19070b6584bfb83caaf7205952d94ae2ceef7669408fd4d21f356",
+          "parquet_sha256": "b54d121e9adff7a40ca34086a6d6958a6a085a824254112513e924a58ea63ebe",
+          "parquet": "validated-v1\\sensors-Dn_202112.parquet",
+          "raw": 709072,
+          "invalid": 1074,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 707998
+        },
+        "sensors-Dn_202201.nc": {
+          "sha256": "f3906ff7d23dd9088316e6ec4f7e2b813a74b13ae3071f913da65e4f9d42d852",
+          "parquet_sha256": "cba6ad1e9b04831549fe5fdd9e4c36219e7a258b8ae0f1717815ee23728a160a",
+          "parquet": "validated-v1\\sensors-Dn_202201.parquet",
+          "raw": 697636,
+          "invalid": 301,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 697335
+        },
+        "sensors-Dn_202202.nc": {
+          "sha256": "3c80c2c63d33adc3bcb38e0ebf24d76e1ae188c905bf8cc705a11037563be51a",
+          "parquet_sha256": "722be122e4e1a37c8215804fc6ca7aef81c8e9a104249326bfd29de869488220",
+          "parquet": "validated-v1\\sensors-Dn_202202.parquet",
+          "raw": 610046,
+          "invalid": 433,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 609613
+        },
+        "sensors-Dn_202203.nc": {
+          "sha256": "f63d5c999f64797d87885600329ee8246c9c8eac7ea768b3aeafa842e90f7c4d",
+          "parquet_sha256": "aed1adaa6084bad829786fb33db8de411f9d544ab9b6917046e19da8fec46215",
+          "parquet": "validated-v1\\sensors-Dn_202203.parquet",
+          "raw": 664804,
+          "invalid": 1237,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 663567
+        },
+        "sensors-Dn_202204.nc": {
+          "sha256": "593b3a6c14c6fffa11a0ab5dfc3d2c4c78738229c800e9793fa1d3411821dca0",
+          "parquet_sha256": "6d2106d5760169e49716fa97d65a4ae1ade0f3729e01ff7953e1bfbcdc0415b6",
+          "parquet": "validated-v1\\sensors-Dn_202204.parquet",
+          "raw": 634770,
+          "invalid": 889,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 633881
+        },
+        "sensors-Dn_202205.nc": {
+          "sha256": "3aca3075dc365239280d301c91b60cc1f2d97ef853b6ee453dc37c1c48b4d16b",
+          "parquet_sha256": "df4784433afce20298c1192cd02f27d8d0fbd3c8ed6c71e879dc8268464457ef",
+          "parquet": "validated-v1\\sensors-Dn_202205.parquet",
+          "raw": 636343,
+          "invalid": 417,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 635926
+        },
+        "sensors-Dn_202206.nc": {
+          "sha256": "3d851b0602e07a8d04bc39531cc24b171cc42dc2ee257669a32159f441eb976f",
+          "parquet_sha256": "53ae91583e5287976b43badd81e40b8f53f9e6abbae1a8177654e63d3d612e79",
+          "parquet": "validated-v1\\sensors-Dn_202206.parquet",
+          "raw": 619072,
+          "invalid": 260,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 618812
+        },
+        "sensors-Dn_202207.nc": {
+          "sha256": "d96a74b70c287e67529db69ae5916dec8975935ef5ad3063779ebdd773abdc65",
+          "parquet_sha256": "deccc8cf8ee3737d98dc42c9c266eae2117912d2bf02b0f6470a9f3b0beabe45",
+          "parquet": "validated-v1\\sensors-Dn_202207.parquet",
+          "raw": 663247,
+          "invalid": 9355,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 653892
+        },
+        "sensors-Dn_202208.nc": {
+          "sha256": "f61138ad0fda3099d6c3241c16f86a8f2fc52f20c33d25fadf5a247854f5cce5",
+          "parquet_sha256": "e5b6d2cfbf4c68accad6b469cc81a5877e93bfa66ef35615d00ed8cee886da34",
+          "parquet": "validated-v1\\sensors-Dn_202208.parquet",
+          "raw": 684096,
+          "invalid": 20536,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 663560
+        },
+        "sensors-Dn_202209.nc": {
+          "sha256": "a7bb0ffa25e41ec9925d3f4209a6bba2ef3438f666f1a40e9d0e7cdc9678ea35",
+          "parquet_sha256": "d04369c7953c04167dac63cfd309b4f721c7522f3d071a8feabe267551e58d4e",
+          "parquet": "validated-v1\\sensors-Dn_202209.parquet",
+          "raw": 640625,
+          "invalid": 17618,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 623007
+        },
+        "sensors-Dn_202210.nc": {
+          "sha256": "453c49a3cbb5cabdf9f3a5516e0c8457fc4f9f27558adbd99bf0300376c4150a",
+          "parquet_sha256": "34290ffe078d6675c828ec6ae119485b16c1c76e40afd2f57b044e698ee649e5",
+          "parquet": "validated-v1\\sensors-Dn_202210.parquet",
+          "raw": 678233,
+          "invalid": 18997,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 659236
+        },
+        "sensors-Dn_202211.nc": {
+          "sha256": "ee0d9a6a4ba17d270bb0c53e4ff7bf357e5a911a92946d377648c31173663b2d",
+          "parquet_sha256": "f646e2e9f643870a320495fd764e56291071a4df321a8d6906eb0eb6660aec52",
+          "parquet": "validated-v1\\sensors-Dn_202211.parquet",
+          "raw": 630558,
+          "invalid": 17465,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 613093
+        },
+        "sensors-Dn_202212.nc": {
+          "sha256": "26aec6c9008aef5e4ed0d343c6e325af75044c8cc8c50c5e11619987d3a08cfb",
+          "parquet_sha256": "9ec278461bf94ed524651fc9af82d5aa4781555180b30082795da7f03fd614af",
+          "parquet": "validated-v1\\sensors-Dn_202212.parquet",
+          "raw": 636052,
+          "invalid": 14590,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 621462
+        }
+      },
+      "year_qc": {
+        "2017": {
+          "gaps": 12062,
+          "jumps": 174,
+          "candidate_windows": 2187,
+          "latitude_rejected": 0,
+          "offshore_rejected": 83,
+          "accepted_windows": 2104
+        },
+        "2018": {
+          "gaps": 45799,
+          "jumps": 1973,
+          "candidate_windows": 10532,
+          "latitude_rejected": 168,
+          "offshore_rejected": 557,
+          "accepted_windows": 9807
+        },
+        "2019": {
+          "gaps": 144321,
+          "jumps": 11378,
+          "candidate_windows": 34166,
+          "latitude_rejected": 623,
+          "offshore_rejected": 2098,
+          "accepted_windows": 31445
+        },
+        "2020": {
+          "gaps": 175301,
+          "jumps": 17926,
+          "candidate_windows": 61046,
+          "latitude_rejected": 519,
+          "offshore_rejected": 3665,
+          "accepted_windows": 56862
+        },
+        "2021": {
+          "gaps": 220627,
+          "jumps": 14861,
+          "candidate_windows": 46249,
+          "latitude_rejected": 784,
+          "offshore_rejected": 3045,
+          "accepted_windows": 42420
+        },
+        "2022": {
+          "gaps": 297016,
+          "jumps": 9907,
+          "candidate_windows": 35318,
+          "latitude_rejected": 530,
+          "offshore_rejected": 1842,
+          "accepted_windows": 32946
+        }
+      }
+    },
+    "val": {
+      "years": [
+        2023,
+        2023
+      ],
+      "cap": 5000,
+      "n": 5000,
+      "available_windows": 45006,
+      "sha256": "b09f901005e31140773830f47b4ae1f1f0ecc2a2588ba344cb9e6d52873370a6",
+      "months": {
+        "sensors-Dn_202301.nc": {
+          "sha256": "7ff0e9a8820215a762e1c97d4c810d7e3c451d9694e73cfe9dab1d3859865723",
+          "parquet_sha256": "eb6133e3b938b39d1587e1eb690f9a3eb4f7e7c5025e91023938527fffe99008",
+          "parquet": "validated-v1\\sensors-Dn_202301.parquet",
+          "raw": 621897,
+          "invalid": 14431,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 607466
+        },
+        "sensors-Dn_202302.nc": {
+          "sha256": "48dc14922883ea7f7d07a95337019e4d5edb21e27aee35c7942a813eb28de117",
+          "parquet_sha256": "2650132821a01e568f44fd09df81119578ec0388f0b2ad9a4d7bc9c292817e6e",
+          "parquet": "validated-v1\\sensors-Dn_202302.parquet",
+          "raw": 551892,
+          "invalid": 16870,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 535022
+        },
+        "sensors-Dn_202303.nc": {
+          "sha256": "f1d74fb972fd64dd9a18fffc7339279443dcfc91956afb159bc1aa44b2e532d8",
+          "parquet_sha256": "bf8070c97bc262c1682c7f8ce92b6e4db19994c317873c4c009b879fc7512af2",
+          "parquet": "validated-v1\\sensors-Dn_202303.parquet",
+          "raw": 652989,
+          "invalid": 19949,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 633040
+        },
+        "sensors-Dn_202304.nc": {
+          "sha256": "4e91fd418a8a1f29e338f78e3c6a9259e47d6e78bb97a22b0503c46a667f0ea9",
+          "parquet_sha256": "9a0fbace056bbce6d8261355de591e1ffb99d9f446fb3bc3b56c9dcb0ed2ce72",
+          "parquet": "validated-v1\\sensors-Dn_202304.parquet",
+          "raw": 643511,
+          "invalid": 26248,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 617263
+        },
+        "sensors-Dn_202305.nc": {
+          "sha256": "1ac528609d5454c92ecbd2a448e94d1fece31b357853c8e9a4c0f02d29f17203",
+          "parquet_sha256": "366cb8b720dc4f1515f12c18701153928dc562351c3d212eb6fb24a06e0337d4",
+          "parquet": "validated-v1\\sensors-Dn_202305.parquet",
+          "raw": 693417,
+          "invalid": 30681,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 662736
+        },
+        "sensors-Dn_202306.nc": {
+          "sha256": "70cee9bcba6920e2d27136ea6f8167c3dcbb917d24dddb11ab4dafd81e65d9e9",
+          "parquet_sha256": "4074a9142ea60c2d05293277b3024dd6847cb99c372b658bf4cc86237f878e62",
+          "parquet": "validated-v1\\sensors-Dn_202306.parquet",
+          "raw": 682974,
+          "invalid": 29688,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 653286
+        },
+        "sensors-Dn_202307.nc": {
+          "sha256": "a5eac7ad1193a38033edf5221d427bb53cd4e79b38dcf90cd06355ab7862840e",
+          "parquet_sha256": "660c4f8efd1b41bcb7c02dcb51582cb3dd16a1cd1d8deec77b9fa2ce7bdaf908",
+          "parquet": "validated-v1\\sensors-Dn_202307.parquet",
+          "raw": 710699,
+          "invalid": 33197,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 677502
+        },
+        "sensors-Dn_202308.nc": {
+          "sha256": "45c912a2e293be01713ea0fa0d1403d527282b863ef6b8fe0e7e6ddd293b9c0c",
+          "parquet_sha256": "2be64d2b010e24a1667bd867946a732d4b356e32574ff0c6aa1d11f6ceebbbe1",
+          "parquet": "validated-v1\\sensors-Dn_202308.parquet",
+          "raw": 713487,
+          "invalid": 30787,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 682700
+        },
+        "sensors-Dn_202309.nc": {
+          "sha256": "317e307c7199ce8effa178e21123b2f5180ce986b10d2b8857065b0818b8e8bd",
+          "parquet_sha256": "7aaad96dbd66f2905117bd352753e0a21c3392815fb38e7312173adb7feb7b73",
+          "parquet": "validated-v1\\sensors-Dn_202309.parquet",
+          "raw": 683948,
+          "invalid": 28606,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 655342
+        },
+        "sensors-Dn_202310.nc": {
+          "sha256": "62b9d7c970939359fb1e7dc30ce7eb5f8bfa9973cf417aacf162d05396224f7f",
+          "parquet_sha256": "ef9a034d913169376736295e8b95757d2683ef7a5f61861c12b27c9b0e48dfbb",
+          "parquet": "validated-v1\\sensors-Dn_202310.parquet",
+          "raw": 696551,
+          "invalid": 26621,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 669930
+        },
+        "sensors-Dn_202311.nc": {
+          "sha256": "c9000677fa523d8efa71c690ae0d7519a6a12f2b036da0c5b8860b5dbe71f281",
+          "parquet_sha256": "f6263723da2e95fbeade29a2e9b80484ae2d10488328321df96e65f0d2999392",
+          "parquet": "validated-v1\\sensors-Dn_202311.parquet",
+          "raw": 679510,
+          "invalid": 27536,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 651974
+        },
+        "sensors-Dn_202312.nc": {
+          "sha256": "1c15bc7d3c5a7909da25a6b2c4ecb5e176e764fe8fd235896996e431627b5ed4",
+          "parquet_sha256": "e99d68a0b9601c7d56249bedab9411425916c6d496e0650c917cbf708d1b43e5",
+          "parquet": "validated-v1\\sensors-Dn_202312.parquet",
+          "raw": 733699,
+          "invalid": 27002,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 706697
+        }
+      },
+      "year_qc": {
+        "2023": {
+          "gaps": 231552,
+          "jumps": 7942,
+          "candidate_windows": 47949,
+          "latitude_rejected": 231,
+          "offshore_rejected": 2712,
+          "accepted_windows": 45006
+        }
+      }
+    },
+    "cal": {
+      "years": [
+        2024,
+        2024
+      ],
+      "cap": 5000,
+      "n": 5000,
+      "available_windows": 67223,
+      "sha256": "e6fe4dc28328cee7f48faabd4367b6308b29699e66f8aa6ca69dc48b0ffa448f",
+      "months": {
+        "sensors-Dn_202401.nc": {
+          "sha256": "d8e4c36ebe0b039c4b3576b9eec7561267dbb296c6a8262cb4f8aad2bc74ab49",
+          "parquet_sha256": "799a23191bb1e85de9be84cede3b6a9c52afe74f1873aae5fdeb8318ec7fbcea",
+          "parquet": "validated-v1\\sensors-Dn_202401.parquet",
+          "raw": 743714,
+          "invalid": 27380,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 716334
+        },
+        "sensors-Dn_202402.nc": {
+          "sha256": "758247b05326ceb0f46d33fdf8e1e2becdfee3d04533f7b5357d225d53929ea3",
+          "parquet_sha256": "1e441421686716afea80c4d342cb811f84da28937cccb01296171f056e56926d",
+          "parquet": "validated-v1\\sensors-Dn_202402.parquet",
+          "raw": 714855,
+          "invalid": 23887,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 690968
+        },
+        "sensors-Dn_202403.nc": {
+          "sha256": "234c22224a22a47060b9d4d4713c8140c18d1d2d2b3e672907c582f053f2dbf7",
+          "parquet_sha256": "0311ce643d920692fcb3da3271f6de39aebc248bfd310836d8519702cb059c67",
+          "parquet": "validated-v1\\sensors-Dn_202403.parquet",
+          "raw": 756027,
+          "invalid": 28612,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 727415
+        },
+        "sensors-Dn_202404.nc": {
+          "sha256": "df0f16ea3a316a4004d4ae6aa4cc7328716ced0a820a0d06e63fa17bce91dfcf",
+          "parquet_sha256": "306ce34faadf69e648dc4ce2a74a6a23138449007ebb39fdce9ef33330b39e80",
+          "parquet": "validated-v1\\sensors-Dn_202404.parquet",
+          "raw": 705268,
+          "invalid": 31452,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 673816
+        },
+        "sensors-Dn_202405.nc": {
+          "sha256": "159b24825050e59352fa94432e6c496764c419d3105d0d077005d342ca5de200",
+          "parquet_sha256": "c9b04bf0a19e0153b886182f58f9cb796c021d352905279465d8a4533616a52e",
+          "parquet": "validated-v1\\sensors-Dn_202405.parquet",
+          "raw": 746061,
+          "invalid": 32902,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 713159
+        },
+        "sensors-Dn_202406.nc": {
+          "sha256": "400cfead094f8a6deb9a6c8fe8936f41ca07d12b35a83f3b86e05ce73f502f2f",
+          "parquet_sha256": "1dcad491fdf3798573202055af94cef9f6a4c1adab65c76511ee0e0ee59f83f5",
+          "parquet": "validated-v1\\sensors-Dn_202406.parquet",
+          "raw": 718377,
+          "invalid": 32941,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 685436
+        },
+        "sensors-Dn_202407.nc": {
+          "sha256": "7674dea859aca4c44f3b94c36be5efae1e3964f3f18657bcb64a05f9e72720c9",
+          "parquet_sha256": "35d37bfd8fbd55263b65755efce51d1190dcadae5a6999e68ab87062e598fc9c",
+          "parquet": "validated-v1\\sensors-Dn_202407.parquet",
+          "raw": 753717,
+          "invalid": 32339,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 721378
+        },
+        "sensors-Dn_202408.nc": {
+          "sha256": "d5f0aaed4c99e569244c1b66cdb18ea916f21619cac932b81ff90dc1a62c73db",
+          "parquet_sha256": "875762ff18ec5ebfe511b28cd0742471507d3feb36b807bdfafb548e87eed8c3",
+          "parquet": "validated-v1\\sensors-Dn_202408.parquet",
+          "raw": 766212,
+          "invalid": 37587,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 728625
+        },
+        "sensors-Dn_202409.nc": {
+          "sha256": "ae57d03f27a0db1cc4e9932edf399207a33dd462f29d101b0b2f088e3580feb7",
+          "parquet_sha256": "81d0a9882c569c00a99bb7e695372f711cd5151f0740438bde3a1e2a9d82e811",
+          "parquet": "validated-v1\\sensors-Dn_202409.parquet",
+          "raw": 749257,
+          "invalid": 33374,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 715883
+        },
+        "sensors-Dn_202410.nc": {
+          "sha256": "3aafe3f863eb5915c12636964da154bdf300fe2f57b363aebc14e1ce5487faa1",
+          "parquet_sha256": "f76dea50217c3dc3b00e2f9623b96cea57793e9527886f37aa77ae9fe3a64cb5",
+          "parquet": "validated-v1\\sensors-Dn_202410.parquet",
+          "raw": 765053,
+          "invalid": 35006,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 730047
+        },
+        "sensors-Dn_202411.nc": {
+          "sha256": "259c6b0ed415fff9db7f836667830af6d02e290693086e2f44f767f81b9480ea",
+          "parquet_sha256": "cd7b3360bbfbbd9f0413eacb3e5657c07bac9e9c6cedef4e429e1751e3b0dfda",
+          "parquet": "validated-v1\\sensors-Dn_202411.parquet",
+          "raw": 742736,
+          "invalid": 34464,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 708272
+        },
+        "sensors-Dn_202412.nc": {
+          "sha256": "6dc48fc89389644145d87f2396c124cff724a6a34ea6b5eaf6bf0af672cb9892",
+          "parquet_sha256": "fae305c7cd18a9cb5d54ffa5539e3ede183b2728c884b562cc9b56b6ad930d6d",
+          "parquet": "validated-v1\\sensors-Dn_202412.parquet",
+          "raw": 761649,
+          "invalid": 41123,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 720526
+        }
+      },
+      "year_qc": {
+        "2024": {
+          "gaps": 200583,
+          "jumps": 6462,
+          "candidate_windows": 70563,
+          "latitude_rejected": 142,
+          "offshore_rejected": 3198,
+          "accepted_windows": 67223
+        }
+      }
+    },
+    "test": {
+      "years": [
+        2025,
+        2025
+      ],
+      "cap": 5000,
+      "n": 5000,
+      "available_windows": 59404,
+      "sha256": "3d1469abebf50da6ddbc55b9448e54be30b44efc99db2d93242ea82c19c89146",
+      "months": {
+        "sensors-Dn_202501.nc": {
+          "sha256": "ea09dc2adb2b3bc5de1d983bc817a5470ef35e2a61fb267407c024d19077d4a2",
+          "parquet_sha256": "096433db6c9fe5e69c91471343734f38a6e7dd64e9385d508987281e23c5f10f",
+          "parquet": "validated-v1\\sensors-Dn_202501.parquet",
+          "raw": 755878,
+          "invalid": 35706,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 720172
+        },
+        "sensors-Dn_202502.nc": {
+          "sha256": "d626ef67a27f85128d0eb44848737619cc77c3d8af025a575a7378cf8648633b",
+          "parquet_sha256": "9c5931e965aadcffe768f87118821f6c4297c51b00be60077a33c737f84603ea",
+          "parquet": "validated-v1\\sensors-Dn_202502.parquet",
+          "raw": 676347,
+          "invalid": 32639,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 643708
+        },
+        "sensors-Dn_202503.nc": {
+          "sha256": "72dcc840a3e6afc544106077efa0906abf28609e19c972d0a240e65d8fe28050",
+          "parquet_sha256": "5cf925c4393c8c15ee5a5c951e44bc674772099ee327237caf9d475fe43388a8",
+          "parquet": "validated-v1\\sensors-Dn_202503.parquet",
+          "raw": 749514,
+          "invalid": 34203,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 715311
+        },
+        "sensors-Dn_202504.nc": {
+          "sha256": "b71d5cb30af0732222465a81a43d19974e0b3b4569a7a3f271eaad923a00bc9a",
+          "parquet_sha256": "4a62a14d1b2cf31b48cd9959a69b3aa63cb2427c2090911878f28e1c882de039",
+          "parquet": "validated-v1\\sensors-Dn_202504.parquet",
+          "raw": 722076,
+          "invalid": 34007,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 688069
+        },
+        "sensors-Dn_202505.nc": {
+          "sha256": "ff8a2285d6ff298e62d1f178277927ea05a028396e678162f8e9db43445df0a3",
+          "parquet_sha256": "93169ee38ca4990839d3533886d3b3a59cc57c8953e338180a0e59f5d28fd2f1",
+          "parquet": "validated-v1\\sensors-Dn_202505.parquet",
+          "raw": 749506,
+          "invalid": 39603,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 709903
+        },
+        "sensors-Dn_202506.nc": {
+          "sha256": "a290fe03064b4fe9e7fbaf2fa5f93ef526394a7faec0e35e4ad50e26f6594b72",
+          "parquet_sha256": "581a107caa86066a34ebfa13eee8e05c2c16ab7ce831e164ef9586b67f660141",
+          "parquet": "validated-v1\\sensors-Dn_202506.parquet",
+          "raw": 710269,
+          "invalid": 36273,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 673996
+        },
+        "sensors-Dn_202507.nc": {
+          "sha256": "c5546be0bfd61342fe134a91710115a3d8e7e914ffa3e11c492d4dff59b278dc",
+          "parquet_sha256": "92fae45a1b32ae9a897ee60a7ac7b7027b12233a2c6c825ebbbec2d2980ddc6f",
+          "parquet": "validated-v1\\sensors-Dn_202507.parquet",
+          "raw": 720560,
+          "invalid": 37498,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 683062
+        },
+        "sensors-Dn_202508.nc": {
+          "sha256": "60af2e9f4ebd5644398a89c2eb542145643c6d33b141ad7d2baa5f5fa6a04ec7",
+          "parquet_sha256": "4e3a7dbb1bd5b16234cb6f570996b028c08bf66cfc68e5190c97511d1ccb7c74",
+          "parquet": "validated-v1\\sensors-Dn_202508.parquet",
+          "raw": 691850,
+          "invalid": 34758,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 657092
+        },
+        "sensors-Dn_202509.nc": {
+          "sha256": "5f7c8a27e0ff06cb36218708c7c5bba67a801e7d8becdab306d37212a9316739",
+          "parquet_sha256": "2255439adc41169cebd6c990fe6e39ce86ffb8c872369c80c306c7062ce682fc",
+          "parquet": "validated-v1\\sensors-Dn_202509.parquet",
+          "raw": 652132,
+          "invalid": 29608,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 622524
+        },
+        "sensors-Dn_202510.nc": {
+          "sha256": "da9933c56854a8e6862217cbeb610fbf433e74c9a7f12e746608e70aa9989509",
+          "parquet_sha256": "b0906877cfdd093f95c6c390844f42c26264807768e5613f55fb1ba1312af688",
+          "parquet": "validated-v1\\sensors-Dn_202510.parquet",
+          "raw": 657704,
+          "invalid": 30558,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 627146
+        },
+        "sensors-Dn_202511.nc": {
+          "sha256": "b205f2e322953177f3c15a72bd0b7dc4fad485c4f5b5e07f1fbaa68ff797d245",
+          "parquet_sha256": "4ea3b11d04af45221f48f127cffd99512519991fe61629788d4fca1d62fccec4",
+          "parquet": "validated-v1\\sensors-Dn_202511.parquet",
+          "raw": 607860,
+          "invalid": 14005,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 593855
+        },
+        "sensors-Dn_202512.nc": {
+          "sha256": "2a6c312f6a4678c964523a29f8ca8c1f7b006435e5344022afdde83031f491b5",
+          "parquet_sha256": "a2b1f97730010b191fc4ba2eb68d026cc12158592c7dfc5886fb3f7f2199af41",
+          "parquet": "validated-v1\\sensors-Dn_202512.parquet",
+          "raw": 623079,
+          "invalid": 68,
+          "identical_duplicates": 0,
+          "conflicting_records": 0,
+          "validated": 623011
+        }
+      },
+      "year_qc": {
+        "2025": {
+          "gaps": 206202,
+          "jumps": 8217,
+          "candidate_windows": 63097,
+          "latitude_rejected": 58,
+          "offshore_rejected": 3635,
+          "accepted_windows": 59404
+        }
+      }
+    }
+  },
+  "land_sha256": "1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de",
+  "qc": {
+    "time": "nearest UTC hour within 1 second; source month required",
+    "coordinates": "finite, latitude within [-90,90], longitude within [-180,180) after canonicalization",
+    "duplicates": "collapse identical positions; discard all positions with conflicting ID/time",
+    "maximum_hourly_step_km": 15,
+    "window_hours": 84,
+    "origin_index": 47,
+    "window_max_abs_latitude": 75,
+    "offshore_minimum_km": 100,
+    "offshore_method": "conservative angular distance bound to Natural Earth 1:110m land",
+    "split_selection_seed": 231,
+    "coordinates_local": "WGS84 inverse geodesic east/north km"
+  }
+}
