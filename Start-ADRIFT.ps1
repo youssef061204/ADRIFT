@@ -1,47 +1,31 @@
-param([switch]$Prepare,[switch]$NoBrowser)
+﻿param([switch]$Prepare,[switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-function Invoke-Checked {
+function Invoke-AdriftCommand {
     param([string]$Executable,[string[]]$Arguments)
     & $Executable @Arguments
     if ($LASTEXITCODE -ne 0) { throw "Command failed: $Executable" }
 }
 if (!(Test-Path '.venv/Scripts/python.exe')) {
-    Invoke-Checked uv @('venv','--python','3.12')
+    Invoke-AdriftCommand uv @('venv','--python','3.12')
 }
 $python = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
-& $python -c "import numpy, scipy, sklearn, fastapi, uvicorn, pyproj, h5py, polars, shapely, duckdb, httpx; assert sklearn.__version__ == '1.8.0'"
+& $python -c "import numpy,fastapi,uvicorn,pyproj"
 if ($LASTEXITCODE -ne 0) {
-    Invoke-Checked uv @('pip','install','--python',$python,'-r','requirements-lock.txt')
+    Invoke-AdriftCommand uv @('pip','install','--python',$python,'-r','requirements.txt')
 }
-& $python -c "import torch"
-if ($LASTEXITCODE -ne 0) {
-    Invoke-Checked uv @('pip','install','--python',$python,'torch==2.11.0','--index-url','https://download.pytorch.org/whl/cu128')
+if ($Prepare) {
+    Invoke-AdriftCommand $python @('-u','data_pipeline.py')
+    Invoke-AdriftCommand $python @('-u','-m','adrift.data','bootstrap')
+    Invoke-AdriftCommand $python @('-u','-m','adrift.data','wind','--splits','train','--days-per-month','7')
+    Invoke-AdriftCommand $python @('-u','-m','adrift.data','wind','--splits','val','cal','dev','--days-per-month','5')
+    Invoke-AdriftCommand $python @('-u','-m','adrift.data','wind','--splits','confirm','extra','--days-per-month','0')
+    Write-Host 'Source and feature preparation complete. See README.md for the research training/evaluation commands.'
 }
-if ($Prepare -or !(Test-Path 'data/test.npz') -or !(Test-Path 'data/train.npz') -or !(Test-Path 'data/val.npz') -or !(Test-Path 'data/cal.npz')) {
-    Invoke-Checked $python @('-u','data_pipeline.py')
-}
-if ($Prepare -or !(Test-Path 'artifacts/models/metrics.json') -or !(Test-Path 'artifacts/models/calibration.pkl')) {
-    if (!$Prepare -and (Test-Path 'artifacts/models/resume.pt')) {
-        Invoke-Checked $python @('-u','train.py','--resume')
-    } else {
-        Invoke-Checked $python @('-u','train.py')
-    }
-}
-if ($Prepare -or !(Test-Path 'artifacts/results.json')) {
-    Invoke-Checked $python @('-u','evaluate.py')
-}
-if (!(Test-Path 'artifacts/dataset-manifest.json')) {
-    Copy-Item -LiteralPath 'data/manifest.json' -Destination 'artifacts/dataset-manifest.json'
-}
-if ($Prepare -or !(Test-Path 'artifacts/performance.json')) {
-    Invoke-Checked $python @('-u','benchmark.py')
-}
-Invoke-Checked $python @('report.py')
 Push-Location web
 try {
-    Invoke-Checked pnpm @('install','--frozen-lockfile')
-    Invoke-Checked pnpm @('build')
+    Invoke-AdriftCommand pnpm @('install','--frozen-lockfile')
+    Invoke-AdriftCommand pnpm @('build')
 } finally { Pop-Location }
 if (!$NoBrowser) { Start-Process 'http://127.0.0.1:8765' }
-Invoke-Checked $python @('-m','uvicorn','app:app','--host','127.0.0.1','--port','8765')
+Invoke-AdriftCommand $python @('-m','uvicorn','app:app','--host','127.0.0.1','--port','8765')

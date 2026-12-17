@@ -74,9 +74,10 @@ def planner_from(row):
 
 def public(row,p=None,case=None):
     if p is None:p,case=planner_from(row)
+    decision=row.get("decision") if "decision" in row else p.decide()
     return dict(id=row["id"],scenario=row["scenario"],policy=row["policy"],
                 representation=row["representation"],budget=row["budget"],
-                snapshot=p.snapshot(),decision=None if row["revealed"] else p.decide(),
+                snapshot=p.snapshot(),decision=None if row["revealed"] else decision,
                 truth=case["truth"] if row["revealed"] else None,forecast_sha256=row["forecast_sha256"])
 
 
@@ -94,7 +95,7 @@ def create(request:Create):
     case,paths=load_case(request.scenario)
     try:p=Planner(paths,request.policy,request.representation,Config(budget=request.budget),case["seed"])
     except ValueError as error:raise HTTPException(422,str(error)) from error
-    row=dict(**request.model_dump(),id=uuid.uuid4().hex,forecast_sha256=case["sha256"],events=[],revealed=False)
+    row=dict(**request.model_dump(),id=uuid.uuid4().hex,forecast_sha256=case["sha256"],events=[],revealed=False,decision=p.decide())
     with closing(db()) as con:
         with con:persist(con,row)
     return public(row,p,case)
@@ -107,17 +108,26 @@ def state(key:str):
 
 @router.post("/missions/{key}/actions")
 def advance(key:str,action:Action):
+    # Compute outside the database write lock, then compare-and-swap the
+    # immutable payload. Competing requests cannot advance the same version.
     with closing(db()) as con:
+        previous=con.execute("SELECT payload FROM missions WHERE id=?",(key,)).fetchone()
+        if previous is None:raise HTTPException(404,"Unknown mission")
+        payload=previous[0]
+        row=json.loads(payload)
+        p,case=planner_from(row)
+        if p.step!=action.step or row["revealed"]:raise HTTPException(409,"Stale or revealed mission")
+        if action.reveal:row["revealed"]=True
+        else:
+            decision=row["decision"] if "decision" in row else p.decide()
+            try:p.apply(decision,action.answer)
+            except ValueError as error:raise HTTPException(422,str(error)) from error
+            row["events"]=p.events
+        row["decision"]=None if row["revealed"] else p.decide()
         with con:
-            con.execute("BEGIN IMMEDIATE")
-            row=load_row(con,key);p,case=planner_from(row)
-            if p.step!=action.step or row["revealed"]:raise HTTPException(409,"Stale or revealed mission")
-            if action.reveal:row["revealed"]=True
-            else:
-                try:p.apply(p.decide(),action.answer)
-                except ValueError as error:raise HTTPException(422,str(error)) from error
-                row["events"]=p.events
-            persist(con,row)
+            changed=con.execute("UPDATE missions SET payload=? WHERE id=? AND payload=?",
+                                (json.dumps(row,allow_nan=False),key,payload)).rowcount
+            if not changed:raise HTTPException(409,"Mission changed concurrently")
     return public(row,p,case)
 
 
@@ -134,5 +144,6 @@ def fork(key:str,request:Fork):
                 decision=p.decide()
                 if not decision or decision["action"]!="query":raise HTTPException(422,"No query at selected step")
                 p.apply(decision,request.answer);row["events"]=p.events
+            row["decision"]=p.decide()
             persist(con,row)
     return public(row,p,case)

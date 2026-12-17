@@ -94,6 +94,22 @@ def main():
       "",
       "See the raw per-case records, frozen model selection, artifact hashes and protocol for reproducibility. The public site is an educational research demonstration.",
     ]
+    hardware=ROOT/"web/demo-v2/hardware-metrics.json"
+    if hardware.exists():
+      v=json.loads(hardware.read_text())
+      index=text.index("## Limitations and interpretation")
+      text[index:index]=[
+        f"Hardware orbit test at 1440×900 with 4,096 trajectories used {v['renderer']}. Three 30-second samples had {', '.join(str(x['drawn_frames']) for x in v['repeats'])} drawn frames, median intervals of {', '.join(f'{x['median_ms']:.1f}' for x in v['repeats'])} ms. These are intervals between WebGL draw submissions. GPU completion time and NVIDIA rendering performance were not measured. The run overlapped CPU-side verification and a container build.",
+        ""
+      ]
+    api=OUT/"api-performance.json"
+    if api.exists():
+      v=json.loads(api.read_text())
+      index=text.index("## Limitations and interpretation")
+      text[index:index]=[
+        f"Real local HTTP API with 4,096 particles and persisted event state: serial p95 {v['serial_actions']['p95_ms']:.1f} ms over 48 actions; four concurrent fixed-query missions p95 {v['concurrent_actions']['p95_ms']:.1f} ms, throughput {v['actions_per_second']:.2f} actions/s. This workload includes serialization and planning.",
+        ""
+      ]
     (OUT/"REPORT.md").write_text("\n".join(text)+"\n",encoding="utf8")
     print("Report written",OUT/"REPORT.md")
 

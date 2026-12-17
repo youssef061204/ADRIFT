@@ -1,7 +1,15 @@
 ﻿/** Deterministic search kernel shared by the standalone web worker and tests. */
 export type Point = [number, number];
 export type Representation = "coherent" | "independent";
-export type Policy = "no_query" | "fixed" | "random" | "entropy" | "blind" | "adaptive" | "greedy" | "mppi";
+export type Policy =
+  | "no_query"
+  | "fixed"
+  | "random"
+  | "entropy"
+  | "blind"
+  | "adaptive"
+  | "greedy"
+  | "mppi";
 
 export interface Config {
   budget: number;
@@ -18,8 +26,18 @@ export interface Config {
   steps: number;
 }
 export const DEFAULT_CONFIG: Config = {
-  budget: 96, speed: 8, radius: 2, peak: 0.85, horizon: 3, width: 6,
-  wait: true, half: true, reliability: 0.85, query_start: 2, query_end: 7, steps: 12,
+  budget: 96,
+  speed: 8,
+  radius: 2,
+  peak: 0.85,
+  horizon: 3,
+  width: 6,
+  wait: true,
+  half: true,
+  reliability: 0.85,
+  query_start: 2,
+  query_end: 7,
+  steps: 12,
 };
 
 export interface ScanDecision {
@@ -49,7 +67,9 @@ export interface QueryDecision {
   voi?: number;
 }
 export type Decision = ScanDecision | QueryDecision;
-export type Event = (Decision & { answer?: 0 | 1 }) | { action: "idle"; point: Point; cost: number };
+export type Event =
+  | (Decision & { answer?: 0 | 1 })
+  | { action: "idle"; point: Point; cost: number };
 export interface Snapshot {
   step: number;
   route: Point[];
@@ -65,13 +85,25 @@ export interface Snapshot {
 
 const f32 = Math.fround;
 const d = f32(Math.SQRT1_2);
-const NORMALS: Point[] = [[1, 0], [0, 1], [d, d], [d, -d]];
+const NORMALS: Point[] = [
+  [1, 0],
+  [0, 1],
+  [d, d],
+  [d, -d],
+];
 const dot = (point: Point, normal: Point) =>
   f32(f32(point[0] * normal[0]) + f32(point[1] * normal[1]));
-export const queryProbability = (point: Point, normal: Point, threshold: number, reliability: number) =>
-  dot(point, normal) >= threshold ? reliability : 1 - reliability;
+export const queryProbability = (
+  point: Point,
+  normal: Point,
+  threshold: number,
+  reliability: number,
+) => (dot(point, normal) >= threshold ? reliability : 1 - reliability);
 
-export function weightUpdate(weights: Float32Array, likelihood: ArrayLike<number>): Float32Array {
+export function weightUpdate(
+  weights: Float32Array,
+  likelihood: ArrayLike<number>,
+): Float32Array {
   const result = new Float64Array(weights.length);
   let maxLog = -Infinity;
   for (let i = 0; i < result.length; i++) {
@@ -79,7 +111,8 @@ export function weightUpdate(weights: Float32Array, likelihood: ArrayLike<number
     result[i] = value;
     maxLog = Math.max(maxLog, value);
   }
-  if (!Number.isFinite(maxLog)) throw new Error("Observation impossible in ensemble");
+  if (!Number.isFinite(maxLog))
+    throw new Error("Observation impossible in ensemble");
   let sum = 0;
   for (let i = 0; i < result.length; i++) {
     result[i] = Math.exp(result[i] - maxLog);
@@ -88,9 +121,18 @@ export function weightUpdate(weights: Float32Array, likelihood: ArrayLike<number
   return Float32Array.from(result, (v) => v / sum);
 }
 
-interface Move { vector: Point; cost: number }
-interface BeamNode { position: Point; remaining: number; mass: Float32Array; root: number; gain: number }
-const add = (a: Point, b: Point): Point => [f32(a[0]+b[0]), f32(a[1]+b[1])];
+interface Move {
+  vector: Point;
+  cost: number;
+}
+interface BeamNode {
+  position: Point;
+  remaining: number;
+  mass: Float32Array;
+  root: number;
+  gain: number;
+}
+const add = (a: Point, b: Point): Point => [f32(a[0] + b[0]), f32(a[1] + b[1])];
 
 export class Planner {
   readonly config: Config;
@@ -111,16 +153,36 @@ export class Planner {
   survival = 1;
   events: Event[] = [];
 
-  constructor(paths: Float32Array, policy: Policy = "adaptive", representation: Representation = "coherent",
-      config: Partial<Config> = {}, seed = 7291) {
-    if (!paths.length || paths.length % 72 !== 0 || !paths.every(Number.isFinite)) {
+  constructor(
+    paths: Float32Array,
+    policy: Policy = "adaptive",
+    representation: Representation = "coherent",
+    config: Partial<Config> = {},
+    seed = 7291,
+  ) {
+    if (
+      !paths.length ||
+      paths.length % 72 !== 0 ||
+      !paths.every(Number.isFinite)
+    ) {
       throw new Error("Expected finite [N,36,2] forecast positions");
     }
     this.config = { ...DEFAULT_CONFIG, ...config };
     const c = this.config;
-    if (c.budget < 0 || c.budget > c.steps*c.speed || c.speed <= 0 || c.radius <= 0 ||
-        c.peak <= 0 || c.peak >= 1 || c.reliability < .5 || c.reliability > 1 ||
-        c.horizon < 1 || c.width < 1 || c.steps < 1 || c.steps > 12) {
+    if (
+      c.budget < 0 ||
+      c.budget > c.steps * c.speed ||
+      c.speed <= 0 ||
+      c.radius <= 0 ||
+      c.peak <= 0 ||
+      c.peak >= 1 ||
+      c.reliability < 0.5 ||
+      c.reliability > 1 ||
+      c.horizon < 1 ||
+      c.width < 1 ||
+      c.steps < 1 ||
+      c.steps > 12
+    ) {
       throw new Error("Invalid planner configuration");
     }
     this.paths = paths;
@@ -134,33 +196,54 @@ export class Planner {
     this.cloud = new Float32Array(c.steps * 2 * this.n);
     for (let step = 0; step < c.steps; step++) {
       for (let i = 0; i < this.n; i++) {
-        this.cloud[(step*2)*this.n+i] = paths[i*72+(24+step)*2];
-        this.cloud[(step*2+1)*this.n+i] = paths[i*72+(24+step)*2+1];
+        this.cloud[step * 2 * this.n + i] = paths[i * 72 + (24 + step) * 2];
+        this.cloud[(step * 2 + 1) * this.n + i] =
+          paths[i * 72 + (24 + step) * 2 + 1];
       }
     }
     if (c.wait) this.moves.push({ vector: [0, 0], cost: 0 });
     for (let i = 0; i < 8; i++) {
-      const angle = i*Math.PI/4;
-      this.moves.push({ vector: [f32(f32(Math.cos(angle))*c.speed), f32(f32(Math.sin(angle))*c.speed)], cost:c.speed });
+      const angle = (i * Math.PI) / 4;
+      this.moves.push({
+        vector: [
+          f32(f32(Math.cos(angle)) * c.speed),
+          f32(f32(Math.sin(angle)) * c.speed),
+        ],
+        cost: c.speed,
+      });
     }
     if (c.half) {
       for (let i = 0; i < 8; i += 2) {
-        const angle = i*Math.PI/4;
-        this.moves.push({ vector: [f32(f32(Math.cos(angle))*c.speed/2), f32(f32(Math.sin(angle))*c.speed/2)], cost:c.speed/2 });
+        const angle = (i * Math.PI) / 4;
+        this.moves.push({
+          vector: [
+            f32((f32(Math.cos(angle)) * c.speed) / 2),
+            f32((f32(Math.sin(angle)) * c.speed) / 2),
+          ],
+          cost: c.speed / 2,
+        });
       }
     }
   }
 
   private hit(point: Point, step: number, i: number): number {
-    const east = f32(this.cloud[step*2*this.n+i] - point[0]);
-    const north = f32(this.cloud[(step*2+1)*this.n+i] - point[1]);
-    const square = f32(f32(east*east) + f32(north*north));
-    return f32(this.config.peak * f32(Math.exp(f32(-.5*square/(this.config.radius*this.config.radius)))));
+    const east = f32(this.cloud[step * 2 * this.n + i] - point[0]);
+    const north = f32(this.cloud[(step * 2 + 1) * this.n + i] - point[1]);
+    const square = f32(f32(east * east) + f32(north * north));
+    return f32(
+      this.config.peak *
+        f32(
+          Math.exp(
+            f32((-0.5 * square) / (this.config.radius * this.config.radius)),
+          ),
+        ),
+    );
   }
 
   private immediate(point: Point, step: number, weights: Float32Array): number {
     let value = 0;
-    for (let i = 0; i < this.n; i++) value += weights[i] * this.hit(point,step,i);
+    for (let i = 0; i < this.n; i++)
+      value += weights[i] * this.hit(point, step, i);
     return value;
   }
 
@@ -169,141 +252,273 @@ export class Planner {
     let sum = 0;
     if (this.representation === "independent") {
       let marginal = 0;
-      for (let i = 0; i < this.n; i++) marginal += this.hit(point,step,i);
-      const miss = f32(1-f32(marginal/this.n));
+      for (let i = 0; i < this.n; i++) marginal += this.hit(point, step, i);
+      const miss = f32(1 - f32(marginal / this.n));
       for (let i = 0; i < this.n; i++) {
-        output[i] = f32(mass[i]*miss);
+        output[i] = f32(mass[i] * miss);
         sum += output[i];
       }
     } else {
       for (let i = 0; i < this.n; i++) {
-        output[i] = f32(mass[i]*f32(1-this.hit(point,step,i)));
+        output[i] = f32(mass[i] * f32(1 - this.hit(point, step, i)));
         sum += output[i];
       }
     }
-    return { mass: output, gain: 1-sum };
+    return { mass: output, gain: 1 - sum };
   }
 
-  private beam(position: Point, weights: Float32Array, step: number, remaining: number, depth: number): ScanDecision[] {
-    depth = Math.min(depth,this.config.steps-step);
-    let nodes: BeamNode[] = [{position, remaining, mass: weights, root: 0, gain:0}];
-    const best = new Map<number,number>();
+  private beam(
+    position: Point,
+    weights: Float32Array,
+    step: number,
+    remaining: number,
+    depth: number,
+  ): ScanDecision[] {
+    depth = Math.min(depth, this.config.steps - step);
+    let nodes: BeamNode[] = [
+      { position, remaining, mass: weights, root: 0, gain: 0 },
+    ];
+    const best = new Map<number, number>();
     for (let offset = 0; offset < depth; offset++) {
       const next: BeamNode[] = [];
       for (const node of nodes) {
         for (let j = 0; j < this.moves.length; j++) {
           const move = this.moves[j];
-          if (node.remaining < move.cost-1e-5) continue;
-          const p = add(node.position,move.vector);
-          const {mass,gain} = this.advanceMass(node.mass,p,step+offset);
+          if (node.remaining < move.cost - 1e-5) continue;
+          const p = add(node.position, move.vector);
+          const { mass, gain } = this.advanceMass(node.mass, p, step + offset);
           const root = offset === 0 ? j : node.root;
-          best.set(root,Math.max(best.get(root) ?? 0,gain));
-          next.push({ position:p, remaining:f32(node.remaining-move.cost), mass, root, gain });
+          best.set(root, Math.max(best.get(root) ?? 0, gain));
+          next.push({
+            position: p,
+            remaining: f32(node.remaining - move.cost),
+            mass,
+            root,
+            gain,
+          });
         }
       }
       if (!next.length) break;
-      next.sort((a,b) => b.gain-a.gain);
-      nodes = next.slice(0,this.config.width);
+      next.sort((a, b) => b.gain - a.gain);
+      nodes = next.slice(0, this.config.width);
     }
-    return Array.from(best.entries()).sort((a,b) => b[1]-a[1] || a[0]-b[0]).map(([i,gain]) => {
-      const move=this.moves[i], point=add(position,move.vector);
-      return { action:"scan", point, cost:move.cost, gain, immediate_gain:this.immediate(point,step,weights) };
-    });
+    return Array.from(best.entries())
+      .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+      .map(([i, gain]) => {
+        const move = this.moves[i],
+          point = add(position, move.vector);
+        return {
+          action: "scan",
+          point,
+          cost: move.cost,
+          gain,
+          immediate_gain: this.immediate(point, step, weights),
+        };
+      });
   }
 
   private positionAt(step: number, index: number): Point {
-    return [this.cloud[(2*step)*this.n+index],this.cloud[(2*step+1)*this.n+index]];
+    return [
+      this.cloud[2 * step * this.n + index],
+      this.cloud[(2 * step + 1) * this.n + index],
+    ];
   }
 
-  private query(normal: Point, threshold: number, depth: number): QueryDecision {
-    const probabilities = Float64Array.from({length:this.n},(_,i)=>
-      queryProbability(this.positionAt(this.step,i),normal,threshold,this.config.reliability));
-    const chance = probabilities.reduce((s,v,i) => s+this.weights[i]*v,0);
-    const branches: QueryBranch[] = ([0,1] as const).map(answer=>{
-      const likelihood = Float64Array.from(probabilities,p => answer ? p : 1-p);
-      const probability=likelihood.reduce((sum,p,i)=>sum+this.weights[i]*p,0);
-      if (probability<=1e-12) return {answer,probability:0,gain:0,next_point:null};
-      let posterior=weightUpdate(this.weights,likelihood);
-      if(this.representation==="independent") posterior=this.prior;
-      else if(this.policy==="blind") posterior=this.weights;
-      const moves=depth>1?this.beam(this.position,posterior,this.step+1,this.config.budget-this.spent,depth-1):[];
-      return {answer, probability, gain:moves[0]?.gain ?? 0, next_point:moves[0]?.point ?? null};
+  private query(
+    normal: Point,
+    threshold: number,
+    depth: number,
+  ): QueryDecision {
+    const probabilities = Float64Array.from({ length: this.n }, (_, i) =>
+      queryProbability(
+        this.positionAt(this.step, i),
+        normal,
+        threshold,
+        this.config.reliability,
+      ),
+    );
+    const chance = probabilities.reduce(
+      (s, v, i) => s + this.weights[i] * v,
+      0,
+    );
+    const branches: QueryBranch[] = ([0, 1] as const).map((answer) => {
+      const likelihood = Float64Array.from(probabilities, (p) =>
+        answer ? p : 1 - p,
+      );
+      const probability = likelihood.reduce(
+        (sum, p, i) => sum + this.weights[i] * p,
+        0,
+      );
+      if (probability <= 1e-12)
+        return { answer, probability: 0, gain: 0, next_point: null };
+      let posterior = weightUpdate(this.weights, likelihood);
+      if (this.representation === "independent") posterior = this.prior;
+      else if (this.policy === "blind") posterior = this.weights;
+      const moves =
+        depth > 1
+          ? this.beam(
+              this.position,
+              posterior,
+              this.step + 1,
+              this.config.budget - this.spent,
+              depth - 1,
+            )
+          : [];
+      return {
+        answer,
+        probability,
+        gain: moves[0]?.gain ?? 0,
+        next_point: moves[0]?.point ?? null,
+      };
     });
-    return {action:"query",point:[...this.position],normal,threshold,cost:0,
-      gain:branches.reduce((s,b)=>s+b.probability*b.gain,0),
-      answer_probability:chance,entropy:chance<=0||chance>=1?0:-chance*Math.log(chance)-(1-chance)*Math.log(1-chance),
-      branches};
+    return {
+      action: "query",
+      point: [...this.position],
+      normal,
+      threshold,
+      cost: 0,
+      gain: branches.reduce((s, b) => s + b.probability * b.gain, 0),
+      answer_probability: chance,
+      entropy:
+        chance <= 0 || chance >= 1
+          ? 0
+          : -chance * Math.log(chance) - (1 - chance) * Math.log(1 - chance),
+      branches,
+    };
   }
 
   private medianProjection(normal: Point): number {
-    const values = Array.from({length:this.n},(_,i)=>({value:dot(this.positionAt(this.step,i),normal),weight:this.weights[i]}));
-    values.sort((a,b)=>a.value-b.value);
-    let mass=0;
+    const values = Array.from({ length: this.n }, (_, i) => ({
+      value: dot(this.positionAt(this.step, i), normal),
+      weight: this.weights[i],
+    }));
+    values.sort((a, b) => a.value - b.value);
+    let mass = 0;
     for (const item of values) {
-      mass+=item.weight;
-      if(mass>=.5) return item.value;
+      mass += item.weight;
+      if (mass >= 0.5) return item.value;
     }
     return values.at(-1)!.value;
   }
 
   decide(): Decision | null {
-    if(this.step>=this.config.steps) return null;
-    const depth=this.policy==="greedy"?1:Math.min(this.config.horizon,this.config.steps-this.step);
-    const proposals=this.beam(this.position,this.weights,this.step,this.config.budget-this.spent,depth);
-    const scan=proposals[0]??null, c=this.config;
-    if (this.policy==="mppi") throw new Error("MPPI is available through the Python research runner");
-    if(this.queried||this.policy==="no_query"||this.policy==="greedy"||
-      (this.policy==="adaptive"&&this.representation==="independent"&&c.wait)||
-      this.step<c.query_start||this.step>c.query_end) return scan;
-    const fixedStep=Math.max(c.query_start,Math.min(4,c.query_end));
-    if(["fixed","blind","entropy"].includes(this.policy)&&this.step!==fixedStep) return scan;
-    if(this.policy==="random"&&this.step!==c.query_start+this.seed%Math.max(1,c.query_end-c.query_start+1)) return scan;
+    if (this.step >= this.config.steps) return null;
+    const depth =
+      this.policy === "greedy"
+        ? 1
+        : Math.min(this.config.horizon, this.config.steps - this.step);
+    const proposals = this.beam(
+      this.position,
+      this.weights,
+      this.step,
+      this.config.budget - this.spent,
+      depth,
+    );
+    const scan = proposals[0] ?? null,
+      c = this.config;
+    if (this.policy === "mppi")
+      throw new Error("MPPI is available through the Python research runner");
+    if (
+      this.queried ||
+      this.policy === "no_query" ||
+      this.policy === "greedy" ||
+      (this.policy === "adaptive" &&
+        this.representation === "independent" &&
+        c.wait) ||
+      this.step < c.query_start ||
+      this.step > c.query_end
+    )
+      return scan;
+    const fixedStep = Math.max(c.query_start, Math.min(4, c.query_end));
+    if (
+      ["fixed", "blind", "entropy"].includes(this.policy) &&
+      this.step !== fixedStep
+    )
+      return scan;
+    if (
+      this.policy === "random" &&
+      this.step !==
+        c.query_start +
+          (this.seed % Math.max(1, c.query_end - c.query_start + 1))
+    )
+      return scan;
     let choices: QueryDecision[];
-    if (this.policy==="fixed"||this.policy==="blind") choices=[this.query(NORMALS[0],0,depth)];
-    else if(this.policy==="random"){
-      const normal=NORMALS[this.seed%NORMALS.length];
-      let sum=0;
-      for(let i=0;i<this.n;i++) sum+=dot(this.positionAt(this.step,i),normal);
-      choices=[this.query(normal,f32(sum/this.n),depth)];
-    }else{
-      choices=NORMALS.map(normal=>this.query(normal,this.medianProjection(normal),depth));
+    if (this.policy === "fixed" || this.policy === "blind")
+      choices = [this.query(NORMALS[0], 0, depth)];
+    else if (this.policy === "random") {
+      const normal = NORMALS[this.seed % NORMALS.length];
+      let sum = 0;
+      for (let i = 0; i < this.n; i++)
+        sum += dot(this.positionAt(this.step, i), normal);
+      choices = [this.query(normal, f32(sum / this.n), depth)];
+    } else {
+      choices = NORMALS.map((normal) =>
+        this.query(normal, this.medianProjection(normal), depth),
+      );
     }
-    choices.sort((a,b)=>this.policy==="entropy"?b.entropy-a.entropy:b.gain-a.gain);
-    const chosen=choices[0];
-    chosen.scan_gain=scan?.gain??0;
-    chosen.voi=chosen.gain-chosen.scan_gain;
-    return this.policy==="adaptive"&&chosen.voi<=1e-8?scan:chosen;
+    choices.sort((a, b) =>
+      this.policy === "entropy" ? b.entropy - a.entropy : b.gain - a.gain,
+    );
+    const chosen = choices[0];
+    chosen.scan_gain = scan?.gain ?? 0;
+    chosen.voi = chosen.gain - chosen.scan_gain;
+    return this.policy === "adaptive" && chosen.voi <= 1e-8 ? scan : chosen;
   }
 
-  apply(decision: Decision | null,answer?:0|1): Snapshot {
-    if(this.step>=this.config.steps) throw new Error("Mission already complete");
-    let event:Event;
-    if(!decision) event={action:"idle",point:[...this.position],cost:0};
-    else if(decision.action==="scan"){
-      const point:Point=[f32(decision.point[0]),f32(decision.point[1])];
-      const cost=Math.hypot(point[0]-this.position[0],point[1]-this.position[1]);
-      if(!point.every(Number.isFinite)||cost>this.config.speed+1e-4||this.spent+cost>this.config.budget+1e-4) throw new Error("Travel budget exceeded");
-      this.spent+=cost;
-      const miss=Float32Array.from({length:this.n},(_,i)=>f32(1-this.hit(point,this.step,i)));
-      let probability=0;
-      for(let i=0;i<this.n;i++) probability+=this.weights[i]*miss[i];
-      this.survival*=probability;
-      if(this.representation==="coherent") this.weights=weightUpdate(this.weights,miss);
-      this.position=point;
-      event={...decision,point,cost};
-    }else{
-      if(this.queried||answer===undefined||!([0,1] as number[]).includes(answer)||
-        Math.hypot(decision.point[0]-this.position[0],decision.point[1]-this.position[1])>1e-4)
-          throw new Error("Query requires one answer and stationary position");
-      if(this.representation==="coherent"&&this.policy!=="blind"){
-        const likelihood=Float64Array.from({length:this.n},(_,i)=>{
-          const p=queryProbability(this.positionAt(this.step,i),decision.normal,decision.threshold,this.config.reliability);
-          return answer?p:1-p;
+  apply(decision: Decision | null, answer?: 0 | 1): Snapshot {
+    if (this.step >= this.config.steps)
+      throw new Error("Mission already complete");
+    let event: Event;
+    if (!decision)
+      event = { action: "idle", point: [...this.position], cost: 0 };
+    else if (decision.action === "scan") {
+      const point: Point = [f32(decision.point[0]), f32(decision.point[1])];
+      const cost = Math.hypot(
+        point[0] - this.position[0],
+        point[1] - this.position[1],
+      );
+      if (
+        !point.every(Number.isFinite) ||
+        cost > this.config.speed + 1e-4 ||
+        this.spent + cost > this.config.budget + 1e-4
+      )
+        throw new Error("Travel budget exceeded");
+      this.spent += cost;
+      const miss = Float32Array.from({ length: this.n }, (_, i) =>
+        f32(1 - this.hit(point, this.step, i)),
+      );
+      let probability = 0;
+      for (let i = 0; i < this.n; i++) probability += this.weights[i] * miss[i];
+      this.survival *= probability;
+      if (this.representation === "coherent")
+        this.weights = weightUpdate(this.weights, miss);
+      this.position = point;
+      event = { ...decision, point, cost };
+    } else {
+      if (
+        this.queried ||
+        answer === undefined ||
+        !([0, 1] as number[]).includes(answer) ||
+        Math.hypot(
+          decision.point[0] - this.position[0],
+          decision.point[1] - this.position[1],
+        ) > 1e-4
+      )
+        throw new Error("Query requires one answer and stationary position");
+      if (this.representation === "coherent" && this.policy !== "blind") {
+        const likelihood = Float64Array.from({ length: this.n }, (_, i) => {
+          const p = queryProbability(
+            this.positionAt(this.step, i),
+            decision.normal,
+            decision.threshold,
+            this.config.reliability,
+          );
+          return answer ? p : 1 - p;
         });
-        this.weights=weightUpdate(this.weights,likelihood);
+        this.weights = weightUpdate(this.weights, likelihood);
       }
-      this.queried=true;
-      event={...decision,answer};
+      this.queried = true;
+      event = { ...decision, answer };
     }
     this.step++;
     this.route.push([...this.position]);
@@ -312,23 +527,34 @@ export class Planner {
   }
 
   snapshot(): Snapshot {
-    return { step:this.step,route:this.route.map(p=>[...p]),position:[...this.position],
-      spent_km:this.spent,remaining_km:Math.max(0,this.config.budget-this.spent),
-      queried:this.queried,weights:Array.from(this.weights),
-      effective_particles:1/this.weights.reduce((sum,w)=>sum+w*w,0),
-      expected:1-this.survival,events:this.events.map(e=>({...e,point:[...e.point]})) };
+    return {
+      step: this.step,
+      route: this.route.map((p) => [...p]),
+      position: [...this.position],
+      spent_km: this.spent,
+      remaining_km: Math.max(0, this.config.budget - this.spent),
+      queried: this.queried,
+      weights: Array.from(this.weights),
+      effective_particles: 1 / this.weights.reduce((sum, w) => sum + w * w, 0),
+      expected: 1 - this.survival,
+      events: this.events.map((e) => ({ ...e, point: [...e.point] })),
+    };
   }
 
   restore(state: Snapshot): Snapshot {
-    this.step=0;
-    this.position=[0,0];
-    this.route=[[0,0]];
-    this.weights=this.prior.slice();
-    this.spent=0;
-    this.queried=false;
-    this.survival=1;
-    this.events=[];
-    for(const event of state.events) this.apply(event.action==="idle"?null:event, event.action==="query"?event.answer:undefined);
+    this.step = 0;
+    this.position = [0, 0];
+    this.route = [[0, 0]];
+    this.weights = this.prior.slice();
+    this.spent = 0;
+    this.queried = false;
+    this.survival = 1;
+    this.events = [];
+    for (const event of state.events)
+      this.apply(
+        event.action === "idle" ? null : event,
+        event.action === "query" ? event.answer : undefined,
+      );
     return this.snapshot();
   }
 }

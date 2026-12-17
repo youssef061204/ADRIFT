@@ -21,7 +21,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from search import STRATEGIES, Search, detection, ensemble
 
-app = FastAPI(title="ADRIFT", version="1.0")
+app = FastAPI(title="ADRIFT", version="2.0")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost","127.0.0.1","testserver","[::1]"])
 BASE = "/api/v1"
 runtime = Path(os.getenv("ADRIFT_RUNTIME","runtime"))

@@ -4,7 +4,9 @@ An interactive research instrument for forecasting drifting ocean buoys and choo
 
 **Live application** · https://youssef061204.github.io/ADRIFT/
 
-![ADRIFT 1.0 archived preview](web/demo/02-mission.png)
+![ADRIFT 2.0 Probability Ocean](web/demo-v2/02-probability.png)
+
+[Watch the 50-second implementation demonstration](web/demo-v2/adrift-v2.mp4) · [Counterfactual observation branches](web/demo-v2/04-branches.png)
 
 The browser runs a deterministic search planner in a Web Worker over precomputed ensembles from real historical research buoy trajectories. It offers a three-dimensional probability field, adjustable forecast time slices, movement budgets, a hypothetical noisy directional query, alternative observation branches and recorded truth reveal.
 
@@ -29,6 +31,8 @@ The entropy-based query heuristic scored 35.72%. Random scheduling scored 35.63%
 Read the [ADRIFT 2.0 research report](artifacts/v2/REPORT.md) for all results and limitations.
 
 ## Reproduce
+
+On Windows, run `./Start-ADRIFT.ps1` to launch the bundled interactive application and local API. The full research data workflow is optional for using the application.
 
 ```powershell
 # Local dependencies
@@ -68,6 +72,9 @@ Open http://127.0.0.1:8765. The repository contains ready-to-use research case b
 - [Archived v1 report](artifacts/REPORT.md)
 - [Data attribution and license](NOTICE)
 - [Decision log](docs/DECISIONS.md)
+- [Frontend hardware benchmark](web/demo-v2/hardware-metrics.json)
+
+At 1440×900, the 4,096-particle renderer submitted approximately 60 drawn frames per second across three 30-second orbit sessions on Intel UHD Graphics through ANGLE D3D11. The NVIDIA GPU was used for neural training. GPU execution duration was not measured by the frame-interval experiment.
 
 Run `python -m pytest -q`, `pnpm --dir web build`, `node web/scripts/parity.mjs`, and `pnpm --dir web test` with the local server running.
 

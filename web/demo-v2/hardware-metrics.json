@@ -1,0 +1,29 @@
+{
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "particles": 4096,
+  "repeats": [
+    {
+      "drawn_frames": 1800,
+      "median_ms": 16.69999999999891,
+      "p95_ms": 16.799999999999272,
+      "elapsed_ms": 30004.79999999702
+    },
+    {
+      "drawn_frames": 1800,
+      "median_ms": 16.69999999999709,
+      "p95_ms": 16.799999999995634,
+      "elapsed_ms": 30010.20000000298
+    },
+    {
+      "drawn_frames": 1801,
+      "median_ms": 16.69999999999709,
+      "p95_ms": 16.70000000001164,
+      "elapsed_ms": 30010.5
+    }
+  ],
+  "note": "Intervals between WebGL draw activity during continuous orbit; actual GPU draw duration is not measured."
+}

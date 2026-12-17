@@ -1,0 +1,24 @@
+{
+  "scope": "Live local HTTP API, 4,096 real model particles per mission, browser-independent; 4 serial no-query missions plus 4 concurrently processed fixed-query missions",
+  "serial_create": {
+    "n": 4,
+    "p50_ms": 230.15654999471735,
+    "p95_ms": 398.65676499975956,
+    "max_ms": 424.8391000000993
+  },
+  "serial_actions": {
+    "n": 48,
+    "p50_ms": 283.04339999885997,
+    "p95_ms": 851.0234300054435,
+    "max_ms": 991.4000000135275
+  },
+  "concurrent_actions": {
+    "n": 48,
+    "p50_ms": 650.0907500012545,
+    "p95_ms": 3121.1945899980487,
+    "max_ms": 6566.313300005277
+  },
+  "concurrent_missions": 4,
+  "concurrent_elapsed_seconds": 15.480022100004135,
+  "actions_per_second": 3.100770766986643
+}

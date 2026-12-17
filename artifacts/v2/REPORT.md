@@ -71,6 +71,10 @@ Executed 16 development cases with all 72 budget/wait/half-speed/horizon/represe
 
 4096-particle no-query planner, 96 decisions across eight separate development cases: median 63.1 ms, p95 85.3 ms. The 50 ms p95 target was not attained in this run.
 
+Hardware orbit test at 1440×900 with 4,096 trajectories used ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11). Three 30-second samples had 1800, 1800, 1801 drawn frames, median intervals of 16.7, 16.7, 16.7 ms. These are intervals between WebGL draw submissions. GPU completion time and NVIDIA rendering performance were not measured. The run overlapped CPU-side verification and a container build.
+
+Real local HTTP API with 4,096 particles and persisted event state: serial p95 160.8 ms over 48 actions; four concurrent fixed-query missions p95 104.8 ms, throughput 52.33 actions/s. This workload includes serialization and planning.
+
 ## Limitations and interpretation
 
 - The primary data source has hourly rounded fix timestamps and no reception-time metadata. Wind issue timestamps are independently checked.

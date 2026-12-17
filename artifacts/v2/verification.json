@@ -1,0 +1,12 @@
+{
+  "python": {"passed": 52, "warning": "Starlette TestClient httpx deprecation", "final_api_regression_passed": 3},
+  "playwright_local": {"passed": 3, "viewports": [390,1440], "scopes":["binary query branches","counterfactual synchronized 12-action replay","session restore","responsive"]},
+  "playwright_public_before_final_css_update": {"passed":2,"base":"https://youssef061204.github.io/ADRIFT/"},
+  "parity": {"steps":48,"max_weight_error":6.705522537231445e-8},
+  "frozen_runs": ["3291d2582d2d23fe","0e1a44d3d7530a40"],
+  "frozen_source_hashes_verified":true,
+  "docker": {"build":"passed","real_case_and_query_smoke":"passed"},
+  "demo": {"path":"web/demo-v2/adrift-v2.mp4","duration_s":50,"codec":"H.264","viewport":[1440,900]},
+  "hardware_renderer":"web/demo-v2/hardware-metrics.json",
+  "api_latency":"artifacts/v2/api-performance.json"
+}
