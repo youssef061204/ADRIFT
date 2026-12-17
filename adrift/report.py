@@ -30,6 +30,8 @@ def main():
     query=confirm["actual_cost"]["adaptive_coherent"]["query_rate"]
     text=[
       "# ADRIFT 2.0 experimental report","",
+      "**[Independent review](../../docs/REVIEW.md)** found two hash passes in the primary sample selection where the protocol specified one. The original results below are preserved. Applying the written rule in an exploratory sensitivity analysis yielded +2.56 pp (95% interval +0.93 to +4.20).",
+      "",
       f"Primary confirmation run **{confirm['run']}**, {confirm['count']} unique WMO identifiers from January–March 2026.",
       f"Supplementary April run **{extra['run']}**, {extra['count']} unique identifiers. April archive is partial.",
       "",
@@ -67,9 +69,9 @@ def main():
       text.append(f"| {k} | {v['mean']:.2%} | {v['low']:.2%}–{v['high']:.2%} | {c['expected_km']:.2f} | {c['expected_steps']:.2f} | {c['query_rate']:.2%} |")
     text += [
       "",
-      f"**Registered primary adaptive − fixed:** {delta['mean']*100:+.2f} pp, 95% interval {delta['low']*100:+.2f} to {delta['high']*100:+.2f}. Approximate spatial/time block-resampling sensitivity {cluster['low']*100:+.2f} to {cluster['high']*100:+.2f} pp.",
+      f"**Original primary adaptive − fixed:** {delta['mean']*100:+.2f} pp, 95% interval {delta['low']*100:+.2f} to {delta['high']*100:+.2f}. Approximate spatial/time block-resampling sensitivity {cluster['low']*100:+.2f} to {cluster['high']*100:+.2f} pp.",
       f"Adaptive probability of reaching a query {query:.2%}. Secondary coherent − independent no-query difference {coherence['mean']*100:+.2f} pp ({coherence['low']*100:+.2f} to {coherence['high']*100:+.2f}). April primary difference {sec['mean']*100:+.2f} pp ({sec['low']*100:+.2f} to {sec['high']*100:+.2f}).",
-      "The entropy heuristic slightly exceeded adaptive detection in the primary cohort, and random query scheduling was very close. The primary contrast supports the adaptive policy relative to the fixed directional query. It establishes no superiority over those stronger controls. The partial April replication is inconclusive.",
+      "The entropy heuristic slightly exceeded adaptive detection in the primary cohort, and random query scheduling was very close. The primary contrast supports the adaptive policy relative to the fixed directional query. It establishes no superiority over those stronger controls. The partial April supplement shares 69 buoy IDs with the primary cohort and is inconclusive.",
       "",
       "An interval spanning zero provides no clear evidence of superiority. Secondary intervals are descriptive and lack multiplicity adjustment. Expected travel differs despite a shared cap. The adaptive policy is compared against both fixed and no-query controls. The historical v1 equal-distance null result remains documented.",
       "",

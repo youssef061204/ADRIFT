@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 import pytest
 
 from adrift.planning import Config, Planner, query_probability, weight_update, exact_small
@@ -84,3 +84,35 @@ def test_all_policies_bounded():
 def test_zero_likelihood_is_explicit():
     with pytest.raises(ValueError):
         weight_update(np.array([.5,.5]),np.array([0.,0.]))
+
+
+def test_query_objective_and_truth_weighted_costs():
+    # The noisy sensor splits a symmetric prior equally. Truth on the
+    # positive side instead assigns 85% to the longer eastbound route.
+    cloud = stationary([[-4, 0], [8, 0]])
+    config = Config(steps=2, budget=8, query_start=0, query_end=0)
+    decision = Planner(cloud, "fixed", config=config).decide()
+    np.testing.assert_allclose([b["next_point"] for b in decision["branches"]], [[-4, 0], [8, 0]], atol=1e-7)
+    expected = .85 * (.85 + .15 * np.exp(-18))
+    assert decision["gain"] == pytest.approx(expected)
+    assert decision["voi"] == pytest.approx(expected - decision["scan_gain"])
+    result = evaluate_policy(cloud, cloud[1], "fixed", config=config)
+    assert result["score"] == pytest.approx(expected)
+    assert result["expected_km"] == pytest.approx(.15 * 4 + .85 * 8)
+    assert result["all_miss_km"] == pytest.approx(result["expected_km"])
+    assert result["expected_steps"] == 2
+
+
+def test_hourly_ellipse_area_and_coverage():
+    from adrift.evaluation import forecast_metrics
+
+    # Four axis points give sample covariance diag(2/3, 8/3).
+    cloud = stationary([[-1, 0], [1, 0], [0, 2], [0, -2]])
+    truth = np.zeros((36, 2))
+    truth[:18, 0] = np.sqrt(4 * 2 / 3)
+    truth[18:, 0] = np.sqrt(5 * 2 / 3)
+    metrics = forecast_metrics(cloud, truth)
+    assert metrics["area90"] == pytest.approx(np.pi * -2 * np.log(.1) * 4 / 3)
+    assert metrics["coverage80"] == 0
+    assert metrics["coverage90"] == .5
+    assert metrics["coverage95"] == 1

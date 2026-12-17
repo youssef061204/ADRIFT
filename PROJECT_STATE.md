@@ -10,4 +10,4 @@
 - Verification: 52 Python tests, three browser tests locally, public deployment and browser workflow. Docker build and real mission smoke passed. Evidence and 50-second demonstration in artifacts/v2 and web/demo-v2.
 - Repository: https://github.com/youssef061204/ADRIFT
 - Public: https://youssef061204.github.io/ADRIFT/
-- Next: independent Astra final review. Read ASTRA_FINAL_REVIEW.md, reproduce selected rows and scrutinize statistical findings.
+- [Independent review completed](docs/REVIEW.md). Original two-pass selection differs from the written protocol. Exploratory single-pass comparison +2.56 pp (95% interval +0.93 to +4.20).

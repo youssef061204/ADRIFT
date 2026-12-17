@@ -67,4 +67,4 @@ The primary model was chosen by lowest matched 2023 validation full-path energy,
 
 Audit the source and actual public site, independently reproduce a stratified sample of frozen primary and supplementary rows (without tuning on them), compare GitHub HEAD/Pages workflow, inspect both answer branches visually, check the source-vintage manifest against cached objects and test browser reload recovery. Verify the expected detection and travel formulas, query objective and calibration metrics. Identify reproducibility, statistical, performance, security and UI defects with evidence. Repair material defects on a review branch or as separate commits with tests. Preserve original runs and clearly distinguish new exploratory outcomes.
 
-Independent Astra review is pending.
+[Independent review completed](docs/REVIEW.md). The original figures reproduced. The review identified a sampling deviation and reports a separate single-pass sensitivity analysis.

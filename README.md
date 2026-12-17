@@ -12,7 +12,9 @@ The browser runs a deterministic search planner in a Web Worker over precomputed
 
 The research pipeline trains compact correlated velocity models using archived NOAA wind forecasts and available drogue-strain indicators. Primary confirmation uses January–March 2026 data, selected independently of outcomes. The earlier 2025 benchmark is development-informed.
 
-## Confirmed research results
+## Research results
+
+**[Independent review](docs/REVIEW.md)** found that the original sample used two hash passes where the protocol described one. A separate exploratory analysis applying the written rule found +2.56 percentage points (95% interval +0.93 to +4.20). The table retains the original results.
 
 | Measurement | Result |
 |---|---:|
@@ -23,10 +25,10 @@ The research pipeline trains compact correlated velocity models using archived N
 | Forecast variants | 13 |
 | Adaptive query detection | 35.68% |
 | Fixed query detection | 34.00% |
-| Registered paired difference | +1.68 pp (95% CI +0.18 to +3.15) |
+| Original paired difference | +1.68 pp (95% CI +0.18 to +3.15) |
 | 4,096-particle planning p95 | 85.3 ms |
 
-The entropy-based query heuristic scored 35.72%. Random scheduling scored 35.63%. The April replication interval spans zero. Environmental wind and strain improved the matched joint forecast from 7.84 to 7.54 km ADE, while the legacy TCN retained the best ADE of 7.21 km.
+The entropy-based query heuristic scored 35.72%. Random scheduling scored 35.63%. The partial April supplement shares 69 buoy IDs with the original sample. Its interval spans zero. Environmental wind and strain improved the matched joint forecast from 7.84 to 7.54 km ADE, while the legacy TCN retained the best ADE of 7.21 km.
 
 Read the [ADRIFT 2.0 research report](artifacts/v2/REPORT.md) for all results and limitations.
 
@@ -35,6 +37,7 @@ Read the [ADRIFT 2.0 research report](artifacts/v2/REPORT.md) for all results an
 On Windows, run `./Start-ADRIFT.ps1` to launch the bundled interactive application and local API. The full research data workflow is optional for using the application.
 
 ```powershell
+# Use a separate checkout for retraining, which replaces saved models and summaries.
 # Local dependencies
 uv venv --python 3.12
 uv pip install -r requirements.txt
@@ -53,6 +56,7 @@ Copy-Item artifacts/v2/models/joint_calibration.npz artifacts/v2/models/joint_pr
 .venv/Scripts/python.exe -m adrift.training --models joint joint_strain joint_wind joint_full linear_env --matched --initialize artifacts/v2/models/joint_pretrain.pt --epochs 4 --seeds 42 123 7291 --batch 256 --limit 6000 --val-limit 1000 --cal-limit 1000
 # See artifacts/v2/selection.json for the frozen model choice.
 .venv/Scripts/python.exe -m adrift.evaluation --split confirm --primary joint_full --models stationary velocity damped boosted tcn physics joint_pretrain joint_tcn joint joint_strain joint_wind joint_full linear_env
+.venv/Scripts/python.exe -m adrift.evaluation --split extra --primary joint_full --models stationary velocity damped boosted tcn physics joint_pretrain joint_tcn joint joint_strain joint_wind joint_full linear_env
 .venv/Scripts/python.exe -m adrift.development
 .venv/Scripts/python.exe -m adrift.release --model joint_full --count 12 --particles 4096
 pnpm --dir web install --frozen-lockfile

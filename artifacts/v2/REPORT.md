@@ -1,5 +1,7 @@
 # ADRIFT 2.0 experimental report
 
+**[Independent review](../../docs/REVIEW.md)** found two hash passes in the primary sample selection where the protocol specified one. The original results below are preserved. Applying the written rule in an exploratory sensitivity analysis yielded +2.56 pp (95% interval +0.93 to +4.20).
+
 Primary confirmation run **3291d2582d2d23fe**, 512 unique WMO identifiers from January–March 2026.
 Supplementary April run **0e1a44d3d7530a40**, 128 unique identifiers. April archive is partial.
 
@@ -59,9 +61,9 @@ A single binary directional sensor reports the side of a line with symmetric 85%
 | greedy_coherent | 34.26% | 31.35%–37.17% | 66.96 | 9.48 | 0.00% |
 | mppi_coherent | 32.08% | 29.07%–35.12% | 62.08 | 9.62 | 0.00% |
 
-**Registered primary adaptive − fixed:** +1.68 pp, 95% interval +0.18 to +3.15. Approximate spatial/time block-resampling sensitivity +0.12 to +3.18 pp.
+**Original primary adaptive − fixed:** +1.68 pp, 95% interval +0.18 to +3.15. Approximate spatial/time block-resampling sensitivity +0.12 to +3.18 pp.
 Adaptive probability of reaching a query 78.26%. Secondary coherent − independent no-query difference +6.53 pp (+4.33 to +8.89). April primary difference +0.50 pp (-2.72 to +3.75).
-The entropy heuristic slightly exceeded adaptive detection in the primary cohort, and random query scheduling was very close. The primary contrast supports the adaptive policy relative to the fixed directional query. It establishes no superiority over those stronger controls. The partial April replication is inconclusive.
+The entropy heuristic slightly exceeded adaptive detection in the primary cohort, and random query scheduling was very close. The primary contrast supports the adaptive policy relative to the fixed directional query. It establishes no superiority over those stronger controls. The partial April supplement shares 69 buoy IDs with the primary cohort and is inconclusive.
 
 An interval spanning zero provides no clear evidence of superiority. Secondary intervals are descriptive and lack multiplicity adjustment. Expected travel differs despite a shared cap. The adaptive policy is compared against both fixed and no-query controls. The historical v1 equal-distance null result remains documented.
 
