@@ -1,0 +1,11 @@
+{
+  "primary": "joint_full",
+  "criterion": "lowest matched 2023 validation path energy",
+  "scores": {
+    "joint": 40.19895016908839,
+    "joint_strain": 40.22651174745361,
+    "joint_wind": 37.98971897241394,
+    "joint_full": 37.171928614383525,
+    "linear_env": 40.2425791422526
+  }
+}

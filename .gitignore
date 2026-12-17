@@ -14,5 +14,7 @@ web/test-results/
 web/playwright-report/
 artifacts/models/resume.pt
 artifacts/smoke-models/
+artifacts/v2/models/*_resume.pt
+web/demo-v2/raw/
 *.tmp
 .env

@@ -25,3 +25,11 @@ jobs:
         working-directory: web
       - run: pnpm build
         working-directory: web
+      - run: node scripts/parity.mjs
+        working-directory: web
+      - run: pnpm exec playwright install chromium --with-deps
+        working-directory: web
+      - run: |
+          pnpm exec vite preview --host 127.0.0.1 --port 8765 &
+          pnpm test
+        working-directory: web

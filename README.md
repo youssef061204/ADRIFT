@@ -1,121 +1,55 @@
-# ADRIFT
+﻿# ADRIFT 2.0
 
-An interactive research laboratory for probabilistic ocean-drifter forecasting and autonomous search.
+An interactive research instrument for forecasting drifting ocean buoys and choosing search actions under uncertain information.
 
-![ADRIFT Mission Control showing sampled future trajectories and ranked search waypoints](web/demo/02-mission.png)
+**Live application** · https://youssef061204.github.io/ADRIFT/
 
-ADRIFT replays recorded scientific buoy trajectories. After a simulated communications blackout, a search craft has twelve hourly moves to detect the missing buoy. Forecast ensembles represent alternative futures, and each missed scan changes the probability assigned to those futures. The planner searches over feasible movement sequences before committing to its next waypoint.
+![ADRIFT 1.0 archived preview](web/demo/02-mission.png)
 
-The research question is whether retaining the associations between positions at successive forecast hours improves decisions when hourly marginal distributions are identical.
+The browser runs a deterministic search planner in a Web Worker over precomputed ensembles from real historical research buoy trajectories. It offers a three-dimensional probability field, adjustable forecast time slices, movement budgets, a hypothetical noisy directional query, alternative observation branches and recorded truth reveal.
 
-## Launch
+The research pipeline trains compact correlated velocity models using archived NOAA wind forecasts and available drogue-strain indicators. Primary confirmation uses January–March 2026 data, selected independently of outcomes. The earlier 2025 benchmark is development-informed.
 
-On Windows, install Python 3.12 through uv, Node 24 and pnpm, then run:
-
-```powershell
-.\Start-ADRIFT.ps1
-```
-
-The launcher prepares absent data and trained artifacts, builds the frontend and starts the local API. With a fresh archive and GPU environment, allow time for the archive download, model training and experiments. Open http://127.0.0.1:8765.
-
-The commands can also be run separately using the same Python environment:
+## Reproduce
 
 ```powershell
+# Local dependencies
 uv venv --python 3.12
-uv pip install -r requirements-lock.txt
+uv pip install -r requirements.txt
 uv pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# Prepare original positions if absent
 .venv/Scripts/python.exe data_pipeline.py
-.venv/Scripts/python.exe train.py
-.venv/Scripts/python.exe evaluate.py
+# Additional measurements and archived winds
+.venv/Scripts/python.exe -m adrift.data bootstrap
+.venv/Scripts/python.exe -m adrift.data wind --splits train --days-per-month 7
+.venv/Scripts/python.exe -m adrift.data wind --splits val cal dev --days-per-month 5
+.venv/Scripts/python.exe -m adrift.data wind --splits confirm extra --days-per-month 0
+# Train and calibrate only on historical training/validation/calibration data
+.venv/Scripts/python.exe -m adrift.training --models joint joint_tcn --epochs 6 --seeds 42 123 7291 --limit 40000 --val-limit 512 --cal-limit 1000
+# Preserve the pretrained joint checkpoint and its calibration under joint_pretrain.*
+.venv/Scripts/python.exe -m adrift.training --models joint joint_strain joint_wind joint_full linear_env --matched --initialize artifacts/v2/models/joint_pretrain.pt --epochs 4 --seeds 42 123 7291 --batch 256 --limit 6000 --val-limit 1000 --cal-limit 1000
+# See artifacts/v2/selection.json for the frozen model choice.
+.venv/Scripts/python.exe -m adrift.evaluation --split confirm --primary joint_full --models stationary velocity damped boosted tcn physics joint_pretrain joint_tcn joint joint_strain joint_wind joint_full linear_env
+.venv/Scripts/python.exe -m adrift.development
+.venv/Scripts/python.exe -m adrift.release --model joint_full --count 12 --particles 4096
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web build
-.venv/Scripts/python.exe -m uvicorn app:app --host 127.0.0.1 --port 8765
+.venv/Scripts/python.exe -m http.server 8765 --bind 127.0.0.1 --directory web/dist
 ```
 
-For CPU-only systems install PyTorch from its CPU wheel index. Run `train.py --cpu --small` for a development smoke experiment. The complete benchmark uses the default training configuration.
+Open http://127.0.0.1:8765. The repository contains ready-to-use research case bundles, so the browser can run before training or downloading datasets.
 
-Use `train.py --resume` with the same training options to recover an interrupted run. Resume validates the source split hashes and training configuration. The completed evaluation includes the exact original training and scoring sources in its run folder.
+## Research and verification
 
-The Docker Compose configuration runs the CPU-backed application with already prepared data and model artifacts mounted from the host. Run `docker compose up --build` from the repository root.
+- [Registered confirmation protocol](experiments/protocols/confirmatory.json)
+- [Environmental data manifest](artifacts/v2/dataset-manifest.json)
+- [Source-vintage receipts](artifacts/v2/environment-receipts.json)
+- [Development controls and planner timings](artifacts/v2/development-controls.json)
+- [Model training metrics](artifacts/v2/models/metrics.json)
+- [Archived v1 report](artifacts/REPORT.md)
+- [Data attribution and license](NOTICE)
+- [Decision log](docs/DECISIONS.md)
 
-The container image was built and smoke-tested with real data and trained model artifacts. If the Windows launcher is already serving port 8765, close that server before launching Compose.
+Run `python -m pytest -q`, `pnpm --dir web build`, `node web/scripts/parity.mjs`, and `pnpm --dir web test` with the local server running.
 
-## Explore
-
-- **Observatory** displays archived tracks on a geographic globe.
-- **Mission Control** shows sampled trajectory forecasts, posterior weights, selected and candidate waypoints, and accumulated detection probability.
-- **Parallel Worlds** compares policies starting from a shared historical scenario and permits branching from an earlier decision.
-- **Research Lab** displays the results of the locked evaluation when they are available.
-
-Watch the [30-second demonstration](web/demo/adrift-demo.mp4). The [demonstration screenshots](web/demo/) illustrate the real mission sequence, from archived buoy selection through posterior updating, comparison and historical reveal. Use `pnpm --dir web demo` against the running local app to reproduce the capture.
-
-## Measured results
-
-| Measurement | Result |
-|---|---:|
-| Validated real observations | 54,535,059 |
-| Unique held-out replay scenarios | 512 |
-| TCN 36-hour average displacement error | 7.70 km |
-| Coherent search mean simulated detection probability | 28.04% |
-| Time-shuffled search mean simulated detection probability | 23.75% |
-| Paired difference with 95% bootstrap interval | +4.29 pp (+1.95 to +6.60) |
-| Planner p95 latency, 4,096 particles | 83.3 ms |
-
-Both planners received the same maximum distance and scan budget. The coherent planner used 87.2 km on average while shuffled search used 43.5 km. Damped stochastic forecasting with coherent search achieved 28.41% detection probability. The strongest point forecast was the temporal CNN, with 89.6% empirical ellipse coverage after calibration.
-
-A follow-up exploratory run forced both planners to travel 96 km using only full-speed actions. Coherent search reached 27.33% detection probability and shuffled search 27.55%, a difference of −0.22 pp (95% interval −2.23 to +1.78). This does not establish a coherence advantage at equal actual distance. The primary result measures effectiveness under the same maximum distance and scan budget.
-
-See the [experimental report](artifacts/REPORT.md) for results, uncertainty intervals, sensitivity runs and limitations. All detection results are simulated against real historical positions.
-
-## Data and methodology
-
-The [Scripps Global Drifter Program](https://erddap.ldl.ucsd.edu/erddap/files/GDP_DMP_Position/) provides hourly observations. ADRIFT processed 55,753,902 records across 108 months from 2017–2025, validating 54,535,059 and selecting 75,000 nonoverlapping windows of 84 contiguous fixes. Each window includes 48 hours of input and 36 future hours. Data attribution and redistribution conditions are in [NOTICE](NOTICE).
-
-The source includes rounded timestamps with minimal quality control. Ingestion rejects invalid coordinates, conflicted timestamps, gaps and jumps, converts positions to local WGS84 azimuthal distance coordinates, and retains offshore windows. The shoreline exclusion uses Natural Earth 1:110m polygons, which omit small features. Source hashes and partition statistics are in the dataset manifest.
-
-| Partition | Years | Windows |
-|---|---|---:|
-| Training | 2017–2022 | 60,000 |
-| Validation | 2023 | 5,000 |
-| Calibration | 2024 | 5,000 |
-| Test | 2025 | 5,000 |
-
-The architecture includes stationary, constant velocity, stochastic damped velocity, boosted regression, temporal CNN and a physics-informed mixture model. The latter predicts a mixture of correlated velocity sequences around a damped inertial-rotation prior. Held-out calibration scales the forecast spread to address ellipse coverage.
-
-The [evaluation protocol](protocol.json) specifies the primary comparison, seed and sensitivity experiments before evaluation. Test scenarios are selected deterministically, at most one per drifter ID. Each strategy gets the same scan times, movement constraints and sensor assumptions. At every scan the planner conditions on a miss, and detection probability is computed on the actual archived path as one minus the product of the conditional miss probabilities.
-
-These are educational historical simulations. Real transmissions, winds, currents, sea state, navigation constraints, detection physics and operational decisions would require additional data and validation. The model learns from recorded positions and does not reconstruct a complete ocean current field. The sensor model and vessel movement are simulated.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    S[Monthly NetCDF files] --> P[Validated Parquet]
-    P --> W[Versioned trajectory windows]
-    W --> T[Forecast training]
-    T --> C[Calibration]
-    C --> E[Sampled trajectories]
-    E --> A[Search engine]
-    A --> M[Mission API and SQLite events]
-    M --> V[React and Three.js]
-    W --> B[Archived truth evaluator]
-    A --> B
-    B --> R[Experiment report]
-    R --> V
-```
-
-## Verification
-
-```powershell
-.venv/Scripts/python.exe -m pytest -q
-pnpm --dir web build
-pnpm --dir web test
-```
-
-The backend exposes versioned REST routes and a reconnectable event WebSocket. The frontend consumes the same numerical search implementation used by the benchmark.
-
-The local verification suite passed 29 Python tests, two Playwright tests, the production frontend build, and a real-data Docker smoke test. Detailed verification evidence is in [artifacts/verification.json](artifacts/verification.json).
-
-The evaluator verifies dataset hashes, records source and model hashes, stores individual scenario outcomes and resumes from completed cases. See `artifacts/results.json` and the corresponding run folder for measured results.
-
-The post-primary equal-distance comparison is reproducible with `python equal_distance.py`. Generate the experimental report with `python report.py` after the data manifest and performance artifacts are available.
+The public site is educational research using a simulated radial detection sensor and a hypothetical 85%-reliable binary directional channel. The data archive uses rounded timestamps. The wind field is sampled at the last observed location and comes from an archived forecast issued before initialization. Actual recovery operations and real-time transmission availability require further validation.
