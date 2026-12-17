@@ -66,6 +66,11 @@ def main():
         source=ROOT/"artifacts/v2"/(split+"-results.json")
         if source.exists():
             atomic_json(PUBLIC/(split+"-results.json"),json.loads(source.read_text()))
+    controls=ROOT/"artifacts/v2/development-controls.json"
+    if controls.exists():
+        summary=json.loads(controls.read_text())
+        summary.pop("rows",None)
+        atomic_json(PUBLIC/"development-controls.json",summary)
     (PUBLIC/"NOTICE.txt").write_text((ROOT/"NOTICE").read_text(encoding="utf8"),encoding="utf8")
     print("Exported",len(cases),"historical development cases",args.model)
 

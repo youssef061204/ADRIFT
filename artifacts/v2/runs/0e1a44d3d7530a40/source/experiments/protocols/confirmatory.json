@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "status": "registered before confirmation outcomes",
+  "train": "2017–2022",
+  "validation": "2023",
+  "calibration": "2024",
+  "development": "2025 (previously observed)",
+  "confirmation": "2026 January–March",
+  "supplementary": "2026 April, partial",
+  "selection": "SHA256(WMO:origin unix seconds), ascending, first per WMO, max 512 confirmation, 128 supplementary. All qualifying cases retained until cap. No outcome-based exclusions.",
+  "seed": 7291,
+  "particles": 512,
+  "primary": "adaptive coherent binary-query policy minus fixed coherent binary-query policy, paired expected detection probability, equal 96km upper cap and 12 sensing slots",
+  "sensor": {"speed_kmh":8,"radius_km":2,"peak":0.85,"binary_reliability":0.85,"max_queries":1,"scan_start":25,"scan_end":36},
+  "bootstrap": 5000,
+  "secondary": "adaptive minus blind, no-query, entropy, random and analytic independence controls; expected travel and steps; full path energy, temporal variogram, marginal coverage, matched environmental ablations; geographic/month cluster sensitivity",
+  "selection_models": "Choose lowest validation/calibration development energy among trained candidates without confirmation outcomes. Forecast model locked in run manifest before prediction. Report all matched model results.",
+  "interpretation": "One primary 95% paired interval. Secondary comparisons descriptive, no confirmatory superiority claims. Report null and negative results."
+}

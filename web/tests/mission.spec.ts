@@ -1,7 +1,7 @@
-﻿import {test,expect} from "@playwright/test";
+import {test,expect} from "@playwright/test";
 test("live worker mission, binary observation and branching",async({page})=>{
   const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("heading",{name:/The ocean/})).toBeVisible();
   await page.getByLabel("Search policy").selectOption("fixed");
   await page.getByRole("button",{name:"Initialize mission"}).click();
@@ -22,7 +22,7 @@ test("live worker mission, binary observation and branching",async({page})=>{
 });
 test("responsive mission and live replay",async({page})=>{
   for(const width of [390,1440]){
-    await page.setViewportSize({width,height:900});await page.goto("/");
+    await page.setViewportSize({width,height:900});await page.goto("./");
     await expect(page.getByRole("button",{name:"Initialize mission"})).toBeEnabled();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
     await page.getByRole("button",{name:"Initialize mission"}).click();

@@ -10,6 +10,24 @@ The browser runs a deterministic search planner in a Web Worker over precomputed
 
 The research pipeline trains compact correlated velocity models using archived NOAA wind forecasts and available drogue-strain indicators. Primary confirmation uses January–March 2026 data, selected independently of outcomes. The earlier 2025 benchmark is development-informed.
 
+## Confirmed research results
+
+| Measurement | Result |
+|---|---:|
+| Validated real buoy positions through April 2026 | 56,813,070 |
+| Archived causal weather forecast objects | 4,007 |
+| Fresh January–March 2026 confirmation cases | 512 |
+| April supplementary cases | 128 |
+| Forecast variants | 13 |
+| Adaptive query detection | 35.68% |
+| Fixed query detection | 34.00% |
+| Registered paired difference | +1.68 pp (95% CI +0.18 to +3.15) |
+| 4,096-particle planning p95 | 85.3 ms |
+
+The entropy-based query heuristic scored 35.72%. Random scheduling scored 35.63%. The April replication interval spans zero. Environmental wind and strain improved the matched joint forecast from 7.84 to 7.54 km ADE, while the legacy TCN retained the best ADE of 7.21 km.
+
+Read the [ADRIFT 2.0 research report](artifacts/v2/REPORT.md) for all results and limitations.
+
 ## Reproduce
 
 ```powershell
@@ -25,8 +43,9 @@ uv pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 .venv/Scripts/python.exe -m adrift.data wind --splits val cal dev --days-per-month 5
 .venv/Scripts/python.exe -m adrift.data wind --splits confirm extra --days-per-month 0
 # Train and calibrate only on historical training/validation/calibration data
-.venv/Scripts/python.exe -m adrift.training --models joint joint_tcn --epochs 6 --seeds 42 123 7291 --limit 40000 --val-limit 512 --cal-limit 1000
-# Preserve the pretrained joint checkpoint and its calibration under joint_pretrain.*
+.venv/Scripts/python.exe -m adrift.training --dataset data --models joint joint_tcn --epochs 5 --seeds 42 123 7291 --limit 40000 --val-limit 512 --cal-limit 1000
+Copy-Item artifacts/v2/models/joint.pt artifacts/v2/models/joint_pretrain.pt
+Copy-Item artifacts/v2/models/joint_calibration.npz artifacts/v2/models/joint_pretrain_calibration.npz
 .venv/Scripts/python.exe -m adrift.training --models joint joint_strain joint_wind joint_full linear_env --matched --initialize artifacts/v2/models/joint_pretrain.pt --epochs 4 --seeds 42 123 7291 --batch 256 --limit 6000 --val-limit 1000 --cal-limit 1000
 # See artifacts/v2/selection.json for the frozen model choice.
 .venv/Scripts/python.exe -m adrift.evaluation --split confirm --primary joint_full --models stationary velocity damped boosted tcn physics joint_pretrain joint_tcn joint joint_strain joint_wind joint_full linear_env
@@ -37,7 +56,7 @@ pnpm --dir web build
 .venv/Scripts/python.exe -m http.server 8765 --bind 127.0.0.1 --directory web/dist
 ```
 
-Open http://127.0.0.1:8765. The repository contains ready-to-use research case bundles, so the browser can run before training or downloading datasets.
+Open http://127.0.0.1:8765. The repository contains ready-to-use research case bundles, so the browser can run before training or downloading datasets. For the local transactional research API as well, use `python -m uvicorn app:app --host 127.0.0.1 --port 8765` instead of the static HTTP server.
 
 ## Research and verification
 

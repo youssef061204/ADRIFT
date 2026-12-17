@@ -262,5 +262,8 @@ def status(key:str):
     return dict(id=key,exit_code=jobs[key].poll())
 
 
+from adrift.api import router as research_router
+app.include_router(research_router)
+
 if Path("web/dist").exists():
     app.mount("/",StaticFiles(directory="web/dist",html=True))
