@@ -22,12 +22,26 @@ test("live worker mission, binary observation and branching", async ({
   await expect(
     page.getByRole("heading", { name: "Counterfactual worlds" }),
   ).toBeVisible();
+  const headers = page.locator(".canvashead2");
+  await expect(headers).toContainText("Directional answer 0");
+  await expect(headers).toContainText("Directional answer 1");
+  const before = await headers.innerText();
+  await page.reload();
+  await page.getByRole("button", { name: "Resume saved mission" }).click();
+  await expect(headers).toHaveText(before, { useInnerText: true });
+  await page.getByRole("button", { name: "Parallel", exact: true }).click();
+  await expect(page.getByText(/5 \/ 12/)).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath("answers.png") });
   await page.getByRole("button", { name: "Next action" }).click();
   await expect(page.getByText(/6 \/ 12/)).toBeVisible();
   await page.getByRole("button", { name: "Rewind" }).click();
   await expect(page.getByText(/5 \/ 12/)).toBeVisible();
   await page.getByRole("button", { name: "Reveal truth" }).click();
   await expect(page.getByText(/Archived detection/)).toHaveCount(2);
+  await page.getByRole("button", { name: "Rewind" }).click();
+  await expect(page.getByRole("button", { name: "Branch both answers" })).toBeEnabled();
+  await page.getByRole("button", { name: "Reveal truth" }).click();
+  await expect(page.getByRole("button", { name: "Branch both answers" })).toBeDisabled();
   await page.getByRole("button", { name: "Research", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Research laboratory" }),
@@ -68,12 +82,29 @@ test("saved mission reload restores posterior and step", async ({ page }) => {
   ).toBeVisible();
   await page.getByRole("button", { name: "Next action" }).click();
   await expect(page.getByText(/1 \/ 12/)).toBeVisible();
+  const remaining = await page.locator(".inspector2").innerText();
+  await page.getByRole("button", { name: "New mission" }).click();
+  await page.getByLabel("Maximum travel").selectOption("48");
+  await page.getByLabel("Search policy").selectOption("adaptive");
   await page.reload();
   await page.getByRole("button", { name: "Resume saved mission" }).click();
+  await expect(page.locator(".inspector2")).toHaveText(remaining, { useInnerText: true });
   await expect(
     page.getByRole("heading", { name: "Probability Ocean" }),
   ).toBeVisible();
   await expect(page.getByText(/1 \/ 12/)).toBeVisible();
   await page.getByRole("button", { name: "Next action" }).click();
   await expect(page.getByText(/2 \/ 12/)).toBeVisible();
+});
+test("storage disabled still allows a mission", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "sessionStorage", {
+      get() { throw new DOMException("Storage blocked", "SecurityError"); },
+    });
+  });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Initialize mission" }).click();
+  await expect(page.getByRole("heading", { name: "Probability Ocean" })).toBeVisible();
+  await page.getByRole("button", { name: "Next action" }).click();
+  await expect(page.getByText(/1 \/ 12/)).toBeVisible();
 });

@@ -88,3 +88,16 @@ def test_validation_and_jobs(client, monkeypatch):
     key = response.json()["id"]
     assert http.get(f"/api/v1/jobs/{key}").json()["exit_code"] is None
     assert http.post("/api/v1/jobs", json={"task": "evaluate"}).status_code == 409
+
+
+def test_browser_origin_on_mutations_and_events(client):
+    from starlette.websockets import WebSocketDisconnect
+    http, _ = client
+    path = "/api/v2/missions"
+    assert http.post(path, json={}, headers={"Origin": "http://testserver"}).status_code == 422
+    for origin in ("null", "https://example.org", "http://testserver.example.org"):
+        assert http.post(path, json={}, headers={"Origin": origin}).status_code == 403
+        with pytest.raises(WebSocketDisconnect) as closed:
+            with http.websocket_connect("/api/v1/missions/example/events", headers={"Origin": origin}):
+                pytest.fail("Cross-origin connection accepted")
+        assert closed.value.code == 1008

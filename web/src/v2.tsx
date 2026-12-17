@@ -110,6 +110,14 @@ class Client {
     this.pending.clear();
   }
 }
+function savedMission() {
+  try {
+    return sessionStorage.getItem("adrift-mission-v2");
+  } catch {
+    return null;
+  }
+}
+
 function App() {
   const [catalog, setCatalog] = useState<Scenario[]>([]),
     [selected, setSelected] = useState<Scenario>(),
@@ -119,6 +127,7 @@ function App() {
   const [view, setView] = useState("Observatory"),
     [policy, setPolicy] = useState("adaptive"),
     [budget, setBudget] = useState(96),
+    [activeBudget, setActiveBudget] = useState(96),
     [hour, setHour] = useState(25),
     [top, setTop] = useState(false),
     [reset, setReset] = useState(0),
@@ -148,11 +157,7 @@ function App() {
       .catch(() => {});
     fetchJson("confirm-results.json")
       .then(setReport)
-      .catch(() =>
-        fetchJson("dev-results.json")
-          .then(setReport)
-          .catch(() => {}),
-      );
+      .catch(() => setReport(null));
     return () => client.current?.dispose();
   }, []);
   useEffect(() => {
@@ -163,19 +168,19 @@ function App() {
           JSON.stringify({
             caseId: mission.id,
             sha256: mission.sha256,
-            budget,
-            policy,
+            budget: activeBudget,
+            policy: worlds[0].policy,
             worlds,
             view,
             hour,
             history: history.current,
-          }),
+          }, (key, value) => key === "weights" ? undefined : value),
         );
       } catch {
         /* Storage quotas do not interrupt a mission. */
       }
     }
-  }, [mission, worlds, view, hour, budget, policy]);
+  }, [mission, worlds, view, hour, activeBudget]);
   const doWork = async (action: () => Promise<void>) => {
     if (guard.current) return;
     guard.current = true;
@@ -204,6 +209,7 @@ function App() {
     representation: string,
     cloud: Float32Array,
     c: Case,
+    travel = activeBudget,
   ) => {
     const snapshot = await client.current!.send<Snapshot>({
       op: "init",
@@ -211,7 +217,7 @@ function App() {
       paths: cloud,
       policy: policyName,
       representation,
-      config: { budget },
+      config: { budget: travel },
       seed: c.seed,
     });
     return decide({
@@ -242,7 +248,7 @@ function App() {
   const resume = () =>
     doWork(async () => {
       const saved = JSON.parse(
-        sessionStorage.getItem("adrift-mission-v2") || "null",
+        savedMission() || "null",
       );
       if (!saved) throw Error("No saved mission");
       const scenario = catalog.find((s) => s.id === saved.caseId);
@@ -274,6 +280,8 @@ function App() {
       setWorlds(restored);
       setSelected(scenario);
       setBudget(saved.budget);
+      setActiveBudget(saved.budget);
+      setAnswer(undefined);
       setPolicy(saved.policy);
       history.current = saved.history;
       setHour(saved.hour);
@@ -284,7 +292,8 @@ function App() {
     doWork(async () => {
       if (!selected) return;
       const { c, cloud } = await loadCase(selected);
-      const a = await initWorld("a", policy, "coherent", cloud, c);
+      const a = await initWorld("a", policy, "coherent", cloud, c, budget);
+      setActiveBudget(budget);
       setMission(c);
       setPaths(cloud);
       setWorlds([a]);
@@ -298,8 +307,9 @@ function App() {
     doWork(async () => {
       if (!mission || !paths || !worlds[0]) return;
       setPlaying(false);
-      const a = await initWorld("a", policy, "coherent", paths, mission),
-        b = await initWorld("b", policy, "independent", paths, mission);
+      const a = await initWorld("a", worlds[0].policy, "coherent", paths, mission),
+        b = await initWorld("b", worlds[0].policy, "independent", paths, mission);
+      setAnswer(undefined);
       setWorlds([a, b]);
       history.current = [[a, b]];
       setHour(25);
@@ -361,15 +371,20 @@ function App() {
     doWork(async () => {
       setPlaying(false);
       if (history.current.length < 2) return;
-      history.current.pop();
-      const prev = history.current.at(-1)!;
-      for (const w of prev)
-        await client.current!.send({
+      const prev = history.current.at(-2)!;
+      const restored: World[] = [];
+      for (const w of prev) {
+        const snapshot = await client.current!.send<Snapshot>({
           op: "restore",
           key: w.key,
           snapshot: w.snapshot,
         });
-      setWorlds(prev);
+        restored.push(await decide({ ...w, snapshot }));
+      }
+      history.current.pop();
+      setAnswer(undefined);
+      setWorlds(restored);
+      setView(restored.length === 2 ? "Parallel" : "Mission");
       setHour(25 + prev[0].snapshot.step);
     });
   const reveal = () => {
@@ -382,7 +397,8 @@ function App() {
     doWork(async () => {
       if (!mission || worlds.length !== 1 || !paths) return;
       const w = worlds[0];
-      if (w.decision?.action !== "query") return;
+      if (w.truth || w.decision?.action !== "query") return;
+      setPlaying(false);
       const b = await initWorld(
         "b",
         w.policy,
@@ -412,7 +428,8 @@ function App() {
         await decide({ ...b, snapshot: bSnap }),
       ];
       setWorlds(next);
-      history.current = [next];
+      history.current.push(next);
+      setAnswer(undefined);
       setHour(25 + next[0].snapshot.step);
       setView("Parallel");
     });
@@ -430,7 +447,8 @@ function App() {
   const nav = (v: string) => {
     if (busy) return;
     setPlaying(false);
-    if (v === "Parallel") parallel();
+    if (v === "Parallel" && worlds.length < 2) parallel();
+    else if (v === "Mission" && worlds.length === 2) setView("Parallel");
     else if (v === "Mission" && !mission) begin();
     else setView(v);
   };
@@ -457,7 +475,7 @@ function App() {
             return (
               <button
                 key={N}
-                disabled={busy}
+                disabled={busy || (N === "Parallel" && !mission)}
                 className={view === N ? "active2" : ""}
                 onClick={() => nav(N)}
               >
@@ -577,7 +595,7 @@ function App() {
               {busy ? "Initializing…" : "Initialize mission"}
               <ArrowRight size={17} />
             </button>
-            {sessionStorage.getItem("adrift-mission-v2") && (
+            {savedMission() && (
               <button onClick={resume} disabled={busy || !catalog.length}>
                 <RotateCcw size={16} /> Resume saved mission
               </button>
@@ -632,7 +650,7 @@ function App() {
                     </span>
                     {w.truth && (
                       <strong className="truthscore2">
-                        Archived detection {pct(revealedScore(w, mission))}
+                        Archived detection on route {pct(revealedScore(w, mission))}
                       </strong>
                     )}
                   </div>
@@ -678,7 +696,7 @@ function App() {
               </div>
             </div>
             <aside className="inspector2">
-              <div className="kicker2">DECISION TELEMETRY</div>
+              <div className="kicker2">{worlds.length === 2 ? "WORLD A / " : ""}DECISION TELEMETRY</div>
               <div className="stat2">
                 <strong>
                   {a.snapshot.step}
@@ -717,7 +735,7 @@ function App() {
                   </p>
                   <button
                     onClick={branch}
-                    disabled={busy || worlds.length !== 1}
+                    disabled={busy || !!a.truth || worlds.length !== 1}
                   >
                     <GitBranch size={16} /> Branch both answers
                   </button>
@@ -765,8 +783,8 @@ function App() {
                 </div>
               )}
               <p className="fine2">
-                Posterior assumes unsuccessful scans. Binary sensing is
-                hypothetical. Forecasts originate from historical data.
+                Scores follow this route and its selected answer. Scans assume
+                misses. Detection and directional sensing are simulated.
               </p>
             </aside>
           </section>
@@ -821,12 +839,13 @@ function App() {
       )}
       {view === "Research" && (
         <main className="research2">
-          <p className="kicker2">REGISTERED RESEARCH / REPRODUCIBLE EVIDENCE</p>
+          <p className="kicker2">RESEARCH / REPRODUCIBLE EVIDENCE</p>
           <h1>Research laboratory</h1>
           <p>
             Recorded trajectories, probabilistic forecasts and simulated
             observations. Policy comparisons use identical resource caps.
           </p>
+          {report === null && <p role="alert">Study results unavailable.</p>}
           {report && (
             <>
               <div className="reporthero2">
@@ -847,6 +866,15 @@ function App() {
                   <strong>{pct(report.wind_coverage)}</strong>
                 </div>
               </div>
+              <p>
+                The January to March sample used two hash passes instead of the
+                single pass described in the protocol. Entropy and random
+                scheduling scored similarly to adaptive search. The partial
+                April interval includes zero.{" "}
+                <a href="https://github.com/youssef061204/ADRIFT/blob/main/docs/REVIEW.md">
+                  Read the independent review
+                </a>
+              </p>
               <h2>Search outcomes</h2>
               <div className="bars2">
                 {Object.entries(report.planning).map(
@@ -876,6 +904,7 @@ function App() {
                     <th>FDE (km)</th>
                     <th>Full-path energy</th>
                     <th>90% coverage</th>
+                    <th>90% area (km²)</th>
                     <th>Variogram</th>
                   </tr>
                 </thead>
@@ -888,6 +917,7 @@ function App() {
                         <td>{m.fde.toFixed(2)}</td>
                         <td>{m.full_energy.toFixed(2)}</td>
                         <td>{pct(m.coverage90)}</td>
+                        <td>{m.area90.toFixed(1)}</td>
                         <td>{m.variogram.toFixed(2)}</td>
                       </tr>
                     ),

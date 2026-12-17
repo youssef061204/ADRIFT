@@ -17,6 +17,7 @@ import numpy as np
 from fastapi import FastAPI, HTTPException, Response, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
+from starlette.requests import Request as HTTPRequest
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from search import STRATEGIES, Search, detection, ensemble
@@ -27,6 +28,23 @@ BASE = "/api/v1"
 runtime = Path(os.getenv("ADRIFT_RUNTIME","runtime"))
 runtime.mkdir(exist_ok=True)
 log = logging.getLogger("uvicorn.error")
+
+
+def local_origin(request):
+    origin = request.headers.get("origin")
+    scheme = "https" if request.scope["scheme"] in ("https", "wss") else "http"
+    host = request.headers.get("host")
+    return origin is None or origin == f"{scheme}://{host}" or (
+        host in ("127.0.0.1:8765", "localhost:8765") and
+        origin in ("http://127.0.0.1:5173", "http://localhost:5173")
+    )
+
+
+@app.middleware("http")
+async def check_origin(request: HTTPRequest, call_next):
+    if request.method not in ("GET", "HEAD", "OPTIONS") and not local_origin(request):
+        return Response(status_code=403)
+    return await call_next(request)
 
 
 def database():
@@ -203,6 +221,8 @@ def fork(key:str,request:Fork):
 
 @app.websocket(BASE+"/missions/{key}/events")
 async def events(ws:WebSocket,key:str,after:int=-1):
+    if not local_origin(ws):
+        return await ws.close(1008)
     await ws.accept()
     try:
         with closing(database()) as db:

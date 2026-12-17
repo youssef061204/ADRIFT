@@ -679,9 +679,7 @@ small {
   }
 }
 @media (max-width: 600px) {
-  .canvashead2 {
-    padding-right: 68px;
-  }
+
   .canvashead2 .viewtools2 {
     position: absolute;
     right: 0;
@@ -702,8 +700,13 @@ small {
     min-width: 0;
   }
 }
-.canvashead2 {
-  padding-right: 100px;
+.canvashead2 > div:nth-last-child(2) {
+  padding-right: 85px;
+  box-sizing: border-box;
+}
+.canvashead2:has(> div:nth-child(3)) > div:not(.viewtools2) {
+  flex: none;
+  width: calc(50% - 10px);
 }
 .canvashead2 .viewtools2 {
   position: absolute;
@@ -721,8 +724,8 @@ small {
   overflow-wrap: anywhere;
 }
 @media (max-width: 600px) {
-  .canvashead2 {
-    padding-right: 70px;
+  .canvashead2 > div:nth-last-child(2) {
+    padding-right: 65px;
   }
   .viewtools2 button {
     width: 30px;
