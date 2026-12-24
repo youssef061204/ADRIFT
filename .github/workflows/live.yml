@@ -1,0 +1,59 @@
+name: Live forecast
+on:
+  schedule:
+    # GitHub can delay or drop a scheduled run, so try four times. Only the first success publishes.
+    - cron: '17 9,11,14,18 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [adrift/live.py, .github/workflows/live.yml]
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+concurrency:
+  group: adrift-live
+  cancel-in-progress: false
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: live-log
+          path: live-log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Publish today's forecast
+        id: issue
+        run: python -m adrift.live issue live-log
+      - name: Score finished forecasts
+        id: score
+        if: ${{ !cancelled() }}
+        run: python -m adrift.live score live-log
+      - name: Commit new files
+        id: commit
+        if: ${{ !cancelled() }}
+        working-directory: live-log
+        run: |
+          python -c "import pathlib,sys; sys.path.insert(0,'..'); from adrift.live import verify; verify(pathlib.Path('.'))"
+          # Published forecasts and scores may only ever be added.
+          if git diff --name-only -- forecasts scores | grep .; then echo "::error::A published file changed"; exit 1; fi
+          git add forecasts scores ledger.jsonl summary.json
+          new=$(git diff --cached --name-only --diff-filter=A -- forecasts scores)
+          echo "new=$([ -n "$new" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Live log $(date -u +%FT%H:%MZ)"
+          git push origin HEAD:live-log
+      - name: Record the ledger hash in the public Sigstore log
+        if: ${{ !cancelled() && steps.commit.outputs.new == 'true' }}
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: live-log/ledger.jsonl
