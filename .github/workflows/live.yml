@@ -45,7 +45,7 @@ jobs:
           python -c "import pathlib,sys; sys.path.insert(0,'..'); from adrift.live import verify; verify(pathlib.Path('.'))"
           # Published forecasts and scores may only ever be added.
           if git diff --name-only -- forecasts scores | grep .; then echo "::error::A published file changed"; exit 1; fi
-          git add forecasts scores ledger.jsonl summary.json
+          git add -A
           new=$(git diff --cached --name-only --diff-filter=A -- forecasts scores)
           echo "new=$([ -n "$new" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
