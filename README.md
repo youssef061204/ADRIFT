@@ -12,6 +12,18 @@ The browser runs a deterministic search planner in a Web Worker over precomputed
 
 The research pipeline trains compact correlated velocity models using archived NOAA wind forecasts and available drogue-strain indicators. Primary confirmation uses January–March 2026 data, selected independently of outcomes. The earlier 2025 benchmark is development-informed.
 
+## Live forecasts
+
+**[Live forecast page](https://youssef061204.github.io/ADRIFT/live.html)**
+
+Once a day a GitHub Actions job reads [NOAA's OSMC feed](https://osmc.noaa.gov/erddap/tabledap/OSMC_30day.html), forecasts 36 hours ahead for every buoy with a recent, complete track, and commits the result to the [`live-log` branch](https://github.com/youssef061204/ADRIFT/tree/live-log). About 60 hours later it scores that forecast against the reported positions and against constant velocity.
+
+- Only hours starting at least one hour after publication are scored.
+- Forecast and score files are only ever added. Each file's SHA-256 is chained in `ledger.jsonl`, and the ledger is attested in Sigstore's public log. `python -m adrift.live verify <log directory>` rechecks every file and rebuilds the summary.
+- Missed days stay visible as missed.
+- The forecaster is the legacy TCN, because it had the lowest confirmation error. It does not use wind.
+- The feed does not say whether a buoy still has its drogue, so live error can differ from the archived results.
+
 ## Research results
 
 **[Independent review](docs/REVIEW.md)** found that the original sample used two hash passes where the protocol described one. A separate exploratory analysis applying the written rule found +2.56 percentage points (95% interval +0.93 to +4.20). The table retains the original results.
