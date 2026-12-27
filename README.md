@@ -21,6 +21,7 @@ Once a day a GitHub Actions job reads [NOAA's OSMC feed](https://osmc.noaa.gov/e
 - Only hours starting at least one hour after publication are scored.
 - Forecast and score files are only ever added. Each file's SHA-256 is chained in `ledger.jsonl`, and the ledger is attested in Sigstore's public log. `python -m adrift.live verify <log directory>` rechecks every file and rebuilds the summary.
 - Missed days stay visible as missed.
+- Each forecast's `code` field names the commit that made it. On 27 December 2026 commit messages on `main` were edited, which changed the IDs but no files: `634d0cf` is now `604218e`, and `6778b75` is now `a12e55a`. The published forecasts and their attestations were not touched, so they keep the old IDs.
 - The forecaster is the legacy TCN, because it had the lowest confirmation error. It does not use wind.
 - The feed does not say whether a buoy still has its drogue, so live error can differ from the archived results.
 
