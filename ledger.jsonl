@@ -9,3 +9,5 @@
 {"seq":8,"kind":"score","file":"scores/2026-12-26.json","sha256":"f366ee8c8918ab174d43209dcb976962c7ff2bc23d78438af9c40c7103db494e","prev":"7b09bdc848d8cf35171731663775092e6d75c7b060da8ce02cd36564349e22df"}
 {"seq":9,"kind":"forecast","file":"forecasts/2026-12-30.json","sha256":"a92d731e484513d3f22da0a6ffab137f2ff592e5f83e41b471b21365f6ae44f9","prev":"d159808443f4ca2a48ebb808b99f89975e9695fcec4db5cff0b1c283f81c8897"}
 {"seq":10,"kind":"score","file":"scores/2026-12-27.json","sha256":"b1177a9c7077345f2785b6b5886c199aebac44be0d2681793d86fc9bf6533091","prev":"03bf7d3717168bde9253a9828f4828bd71885538be7bd6748cb9b262003d052a"}
+{"seq":11,"kind":"forecast","file":"forecasts/2026-12-31.json","sha256":"4cd6a941ced47230095d93848aace0153e6bb56640b308f83c803d32c2aa0d8b","prev":"4e9e00ecee72d2bde343afff8114b23f89b04fff69e94c1495dfcdd7ba0a4913"}
+{"seq":12,"kind":"score","file":"scores/2026-12-28.json","sha256":"0546e69d6b7f63df9adb370fb5e7fae7c352fdeac09c104222b1d3ffa6ee9cb0","prev":"c20fa3dee5b2e072b039e48881b08621a357955488d58292ea6fb0cff3c038ad"}
