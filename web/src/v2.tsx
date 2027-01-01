@@ -485,6 +485,7 @@ function App() {
             );
           })}
         </nav>
+        <a href="recover.html">Recover a buoy</a>
         <a href="live.html">Live forecasts</a>
         <span className="badge2">
           <i /> HISTORICAL SIMULATION

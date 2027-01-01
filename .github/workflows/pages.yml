@@ -25,6 +25,8 @@ jobs:
         working-directory: web
       - run: node scripts/parity.mjs
         working-directory: web
+      - run: node scripts/recover_parity.mjs
+        working-directory: web
       - run: pnpm build
         working-directory: web
       - uses: actions/configure-pages@v5

@@ -255,7 +255,7 @@ function App() {
     <>
       <header>
         <a className="brand" href="./"><Waves size={26} />ADRIFT</a>
-        <nav><a href="./">Simulator</a><a aria-current="page" href="./live.html">Live forecasts</a></nav>
+        <nav><a href="./">Simulator</a><a href="./recover.html">Recover a buoy</a><a aria-current="page" href="./live.html">Live forecasts</a></nav>
       </header>
       <main>
         <h1>Forecasts published before the outcome</h1>

@@ -1,14 +1,18 @@
 ﻿# ADRIFT 2.0
 
-An interactive research instrument for forecasting drifting ocean buoys and choosing search actions under uncertain information.
+ADRIFT forecasts where a drifting buoy will go and plans the boat route most likely to find it.
 
-**Live application** · https://youssef061204.github.io/ADRIFT/
+**[Recover a buoy](https://youssef061204.github.io/ADRIFT/recover.html)** · [Live forecasts](https://youssef061204.github.io/ADRIFT/live.html) · [Simulator](https://youssef061204.github.io/ADRIFT/)
+
+Research buoys go quiet, break loose and have to be fetched. Paste the last positions, say where the boat is, and ADRIFT returns a search route as a GPX file for a chartplotter. It runs in the browser.
+
+**Tested on 867 real buoys it had never planned for:** a simulated boat that started searching 12 hours after the last position came within 1 km of **67%** of them. Following the buoy's recent speed found 44%, and circling its last position found 34%. [Method and full results](docs/RECOVERY.md).
 
 ![ADRIFT 2.0 Probability Ocean](web/demo-v2/02-probability.png)
 
 [Watch the 50-second implementation demonstration](web/demo-v2/adrift-v2.mp4) · [Counterfactual observation branches](web/demo-v2/04-branches.png)
 
-The browser runs a deterministic search planner in a Web Worker over precomputed ensembles from real historical research buoy trajectories. It offers a three-dimensional probability field, adjustable forecast time slices, movement budgets, a hypothetical noisy directional query, alternative observation branches and recorded truth reveal.
+The simulator runs a deterministic search planner in a Web Worker over precomputed ensembles from real historical research buoy trajectories. It offers a three-dimensional probability field, adjustable forecast time slices, movement budgets, a hypothetical noisy directional query, alternative observation branches and recorded truth reveal.
 
 The research pipeline trains compact correlated velocity models using archived NOAA wind forecasts and available drogue-strain indicators. Primary confirmation uses January–March 2026 data, selected independently of outcomes. The earlier 2025 benchmark is development-informed.
 
