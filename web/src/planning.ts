@@ -121,6 +121,40 @@ export function weightUpdate(
   return Float32Array.from(result, (v) => v / sum);
 }
 
+// The three loops below handle every particle for every candidate position. They
+// take plain arrays, not object fields, so the engine compiles them to tight code.
+function detection(
+  east: Float32Array,
+  north: Float32Array,
+  x: number,
+  y: number,
+  peak: number,
+  variance: number,
+): Float32Array {
+  const output = new Float32Array(east.length);
+  for (let i = 0; i < output.length; i++) {
+    const de = f32(east[i] - x),
+      dn = f32(north[i] - y);
+    output[i] = (-0.5 * f32(f32(de * de) + f32(dn * dn))) / variance;
+  }
+  // Below -104 the exponential is zero in single precision.
+  for (let i = 0; i < output.length; i++)
+    output[i] = output[i] < -104 ? 0 : peak * f32(Math.exp(output[i]));
+  return output;
+}
+
+function totalProduct(a: Float32Array, b: Float32Array): number {
+  let sum = 0;
+  for (let i = 0; i < a.length; i++) sum += f32(a[i] * b[i]);
+  return sum;
+}
+
+function product(a: Float32Array, b: Float32Array): Float32Array {
+  const output = new Float32Array(a.length);
+  for (let i = 0; i < output.length; i++) output[i] = a[i] * b[i];
+  return output;
+}
+
 interface Move {
   vector: Point;
   cost: number;
@@ -129,6 +163,7 @@ interface BeamNode {
   position: Point;
   remaining: number;
   mass: Float32Array;
+  miss?: Float32Array;
   root: number;
   gain: number;
 }
@@ -144,6 +179,9 @@ export class Planner {
   private readonly moves: Move[] = [];
   private readonly cloud: Float32Array;
   private readonly prior: Float32Array;
+  // One array per step and searcher position. Different routes, query answers and
+  // later decisions keep reaching the same positions.
+  private readonly misses: Map<string, Float32Array>[] = [];
   step = 0;
   position: Point = [0, 0];
   route: Point[] = [[0, 0]];
@@ -226,45 +264,47 @@ export class Planner {
     }
   }
 
-  private hit(point: Point, step: number, i: number): number {
-    const east = f32(this.cloud[step * 2 * this.n + i] - point[0]);
-    const north = f32(this.cloud[(step * 2 + 1) * this.n + i] - point[1]);
-    const square = f32(f32(east * east) + f32(north * north));
-    return f32(
-      this.config.peak *
-        f32(
-          Math.exp(
-            f32((-0.5 * square) / (this.config.radius * this.config.radius)),
-          ),
-        ),
+  private hit(point: Point, step: number): Float32Array {
+    return detection(
+      this.coordinates(step, 0),
+      this.coordinates(step, 1),
+      point[0],
+      point[1],
+      this.config.peak,
+      this.config.radius * this.config.radius,
     );
   }
 
+  /** East (0) or north (1) coordinates of every particle at a step. */
+  private coordinates(step: number, axis: 0 | 1): Float32Array {
+    const start = (step * 2 + axis) * this.n;
+    return this.cloud.subarray(start, start + this.n);
+  }
+
   private immediate(point: Point, step: number, weights: Float32Array): number {
+    const hit = this.hit(point, step);
     let value = 0;
-    for (let i = 0; i < this.n; i++)
-      value += weights[i] * this.hit(point, step, i);
+    for (let i = 0; i < hit.length; i++) value += weights[i] * hit[i];
     return value;
   }
 
-  private advanceMass(mass: Float32Array, point: Point, step: number) {
-    const output = new Float32Array(this.n);
-    let sum = 0;
+  /** Chance each particle stays unseen after searching at a point. */
+  private missed(point: Point, step: number): Float32Array {
+    const key = point[0] + "," + point[1];
+    const known = (this.misses[step] ??= new Map());
+    let output = known.get(key);
+    if (output) return output;
+    const hit = this.hit(point, step);
     if (this.representation === "independent") {
       let marginal = 0;
-      for (let i = 0; i < this.n; i++) marginal += this.hit(point, step, i);
-      const miss = f32(1 - f32(marginal / this.n));
-      for (let i = 0; i < this.n; i++) {
-        output[i] = f32(mass[i] * miss);
-        sum += output[i];
-      }
+      for (let i = 0; i < hit.length; i++) marginal += hit[i];
+      output = hit.fill(1 - f32(marginal / this.n));
     } else {
-      for (let i = 0; i < this.n; i++) {
-        output[i] = f32(mass[i] * f32(1 - this.hit(point, step, i)));
-        sum += output[i];
-      }
+      output = hit;
+      for (let i = 0; i < hit.length; i++) output[i] = 1 - hit[i];
     }
-    return { mass: output, gain: 1 - sum };
+    known.set(key, output);
+    return output;
   }
 
   private beam(
@@ -286,13 +326,15 @@ export class Planner {
           const move = this.moves[j];
           if (node.remaining < move.cost - 1e-5) continue;
           const p = add(node.position, move.vector);
-          const { mass, gain } = this.advanceMass(node.mass, p, step + offset);
+          const miss = this.missed(p, step + offset);
+          const gain = 1 - totalProduct(node.mass, miss);
           const root = offset === 0 ? j : node.root;
           best.set(root, Math.max(best.get(root) ?? 0, gain));
           next.push({
             position: p,
             remaining: f32(node.remaining - move.cost),
-            mass,
+            mass: node.mass,
+            miss,
             root,
             gain,
           });
@@ -301,6 +343,10 @@ export class Planner {
       if (!next.length) break;
       next.sort((a, b) => b.gain - a.gain);
       nodes = next.slice(0, this.config.width);
+      // Only positions that are searched further need the updated particle masses.
+      if (offset + 1 < depth)
+        for (const node of nodes)
+          node.mass = product(node.mass, node.miss!);
     }
     return Array.from(best.entries())
       .sort((a, b) => b[1] - a[1] || a[0] - b[0])
@@ -484,9 +530,7 @@ export class Planner {
       )
         throw new Error("Travel budget exceeded");
       this.spent += cost;
-      const miss = Float32Array.from({ length: this.n }, (_, i) =>
-        f32(1 - this.hit(point, this.step, i)),
-      );
+      const miss = this.hit(point, this.step).map((hit) => 1 - hit);
       let probability = 0;
       for (let i = 0; i < this.n; i++) probability += this.weights[i] * miss[i];
       this.survival *= probability;
@@ -520,6 +564,7 @@ export class Planner {
       this.queried = true;
       event = { ...decision, answer };
     }
+    this.misses[this.step]?.clear();
     this.step++;
     this.route.push([...this.position]);
     this.events.push(event);
